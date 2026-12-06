@@ -62,6 +62,29 @@ export const RichText = ({ text, className }: { text: string; className?: string
           );
         }
 
+        if (lines.length >= 2 && lines.every((l) => l.trim().startsWith("|"))) {
+          const rows = lines
+            .filter((l) => !/^\s*\|?\s*[-:| ]+\|?\s*$/.test(l))
+            .map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+          const [head, ...body] = rows;
+          return (
+            <div key={bi} className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10">
+              <table className="w-full min-w-[16rem] text-center text-sm">
+                <thead className="bg-primary/10">
+                  <tr>{head.map((c, ci) => <th key={ci} className="px-3 py-2 font-extrabold">{inline(c)}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {body.map((r, ri) => (
+                    <tr key={ri} className="border-t border-gray-100 dark:border-white/10">
+                      {r.map((c, ci) => <td key={ci} className={cn("px-3 py-2", ci === 0 && "font-bold")}>{inline(c)}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
         const h = /^(#{1,3})\s+(.+)$/.exec(lines[0]);
         if (h && lines.length === 1) {
           return <h3 key={bi} className="pt-2 text-lg font-extrabold text-foreground sm:text-xl">{inline(h[2])}</h3>;
