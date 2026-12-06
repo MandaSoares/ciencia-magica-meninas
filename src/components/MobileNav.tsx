@@ -10,6 +10,7 @@ const items = [
   { id: "dashboard", label: "Início" },
   { id: "path", label: "Trilha" },
   { id: "modules", label: "Módulos" },
+  { id: "areas", label: "Áreas" },
   { id: "lab", label: "Lab" },
   { id: "achievements", label: "Medalhas" },
   { id: "profile", label: "Perfil" },
@@ -20,7 +21,7 @@ export const MobileNav = ({ activeSection, setActiveSection }: MobileNavProps) =
     className="safe-area-bottom fixed bottom-0 left-0 right-0 z-40 border-t-2 border-pink-100 bg-white/95 backdrop-blur-md transition-colors md:hidden dark:border-white/5 dark:bg-[#170b1c]/95"
     aria-label="Menu principal"
   >
-    <div className="flex items-center justify-around px-1 py-1.5">
+    <div className="flex items-center justify-around px-0.5 py-1.5">
       {items.map((item) => {
         const isActive = activeSection === item.id;
         const style = NAV_STYLE[item.id];
@@ -34,7 +35,7 @@ export const MobileNav = ({ activeSection, setActiveSection }: MobileNavProps) =
           >
             <span
               className={cn(
-                "grid h-9 w-9 place-items-center rounded-xl transition-all",
+                "grid h-8 w-8 place-items-center rounded-xl transition-all",
                 isActive ? cn("scale-110 bg-gradient-to-br text-white shadow-md", style.color) : "text-gray-400"
               )}
             >

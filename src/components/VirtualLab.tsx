@@ -444,7 +444,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
           </div>
           <div>
             <h2 className="text-2xl font-bold">Laboratório de {areaName}</h2>
-            <p className="opacity-90 text-sm">Experimentos praticos e divertidos para explorar!</p>
+            <p className="opacity-90 text-sm">Experimentos práticos e divertidos para explorar!</p>
           </div>
           <div className="ml-auto hidden sm:flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm">
             <Beaker className="w-4 h-4" />

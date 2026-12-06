@@ -543,7 +543,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
       <div>
         <h2 className="text-3xl font-bold text-gray-800 mb-2">Módulos de {categoryName}</h2>
         <p className="text-gray-600">
-          Cursos completos com 3-6 lições, desafio final e certificado de conclusão!
+          Cursos completos com mais de 10 lições, desafio final e certificado de conclusão!
         </p>
       </div>
 
