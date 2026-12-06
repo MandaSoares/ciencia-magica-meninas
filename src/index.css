@@ -215,3 +215,11 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-bob, .animate-ping-soft, .animate-float, .animate-pulse-glow, .animate-streak-fire { animation: none; }
 }
+
+@layer base {
+  /* Cor de destaque muda com a área escolhida */
+  html[data-area="science"] { --primary: 160 70% 38%; --ring: 160 70% 38%; --secondary: 175 65% 40%; --border: 160 35% 88%; --muted: 160 40% 96%; }
+  html[data-area="technology"] { --primary: 215 85% 55%; --ring: 215 85% 55%; --secondary: 235 70% 62%; --border: 215 40% 90%; --muted: 215 50% 97%; }
+  html[data-area="engineering"] { --primary: 24 92% 52%; --ring: 24 92% 52%; --secondary: 38 92% 50%; --border: 28 50% 89%; --muted: 30 60% 96%; }
+  html[data-area="math"] { --primary: 270 75% 60%; --ring: 270 75% 60%; --secondary: 292 70% 58%; --border: 270 40% 90%; --muted: 270 50% 97%; }
+}

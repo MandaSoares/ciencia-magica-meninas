@@ -1,3 +1,4 @@
+import { RichText } from "@/components/RichText";
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -176,16 +177,16 @@ export const Blog = ({ onBack }: BlogProps) => {
             <div className={`${selectedPost.color} p-12 text-center text-6xl`}>
               {selectedPost.image}
             </div>
-            <div className="p-8">
+            <div className="p-5 sm:p-8">
               <Badge variant="secondary" className="mb-4">
                 {selectedPost.category}
               </Badge>
               
-              <h1 className="text-3xl font-bold text-gray-800 mb-4">
+              <h1 className="mb-4 text-2xl font-bold text-gray-800 sm:text-3xl">
                 {selectedPost.title}
               </h1>
               
-              <div className="flex items-center gap-4 text-sm text-gray-500 mb-6 pb-6 border-b">
+              <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-6 text-sm text-gray-500">
                 <div className="flex items-center gap-1">
                   <User className="w-4 h-4" />
                   {selectedPost.author}
@@ -201,27 +202,7 @@ export const Blog = ({ onBack }: BlogProps) => {
               </div>
               
               <div className="prose prose-lg max-w-none">
-                {selectedPost.content.split('\n\n').map((paragraph, index) => {
-                  if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
-                    return (
-                      <h2 key={index} className="text-xl font-bold text-gray-800 mt-6 mb-3">
-                        {paragraph.replace(/\*\*/g, '')}
-                      </h2>
-                    );
-                  }
-                  if (paragraph.startsWith('**')) {
-                    return (
-                      <h3 key={index} className="text-lg font-semibold text-gray-700 mt-4 mb-2">
-                        {paragraph.replace(/\*\*/g, '')}
-                      </h3>
-                    );
-                  }
-                  return (
-                    <p key={index} className="text-gray-600 my-3 leading-relaxed">
-                      {paragraph}
-                    </p>
-                  );
-                })}
+                <RichText text={selectedPost.content} />
               </div>
             </div>
           </Card>
@@ -289,18 +270,18 @@ export const Blog = ({ onBack }: BlogProps) => {
                   {post.excerpt}
                 </p>
                 
-                <div className="flex items-center justify-between text-xs text-gray-500">
-                  <div className="flex items-center gap-1">
-                    <User className="w-3 h-3" />
-                    {post.author}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-3 text-xs text-gray-500">
+                  <div className="flex min-w-0 items-center gap-1">
+                    <User className="h-3 w-3 flex-none" />
+                    <span className="truncate">{post.author}</span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:ml-auto">
+                    <div className="flex items-center gap-1 whitespace-nowrap">
+                      <Calendar className="h-3 w-3 flex-none" />
                       {post.date}
                     </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+                    <div className="flex items-center gap-1 whitespace-nowrap">
+                      <Clock className="h-3 w-3 flex-none" />
                       {post.readTime}
                     </div>
                   </div>

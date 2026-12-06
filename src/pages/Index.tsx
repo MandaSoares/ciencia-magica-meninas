@@ -41,6 +41,10 @@ const AppContent = () => {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [authView, setAuthView] = useState<AuthView>('landing');
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  useEffect(() => {
+    document.documentElement.dataset.area = selectedArea || "";
+    return () => { delete document.documentElement.dataset.area; };
+  }, [selectedArea]);
   const [showAddAreaModal, setShowAddAreaModal] = useState(false);
   const [footerPage, setFooterPage] = useState<FooterPage>(null);
   // Equipe (admin/editora) pode ver a plataforma como estudante
@@ -399,7 +403,7 @@ const AppContent = () => {
 
   return (
     <div className="relative isolate min-h-screen flex flex-col transition-colors duration-300">
-      <StemBackdrop />
+      <StemBackdrop area={isEditor ? null : selectedArea} />
       <Header
         userPoints={progress?.points || 0}
         userLevel={progress?.level || 1}

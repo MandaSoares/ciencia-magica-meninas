@@ -1,3 +1,4 @@
+import { RichText } from "@/components/RichText";
 import { useState } from "react";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -235,7 +236,7 @@ export const LessonContent = ({
                     <span className="text-sm font-bold text-pink-600">História inspiradora</span>
                   </div>
                 )}
-                <p className="text-gray-700 whitespace-pre-line leading-relaxed">{step.content}</p>
+                <RichText text={step.content} />
               </div>
             </div>
           )}
