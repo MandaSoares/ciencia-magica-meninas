@@ -443,7 +443,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
             {theme.emoji}
           </div>
           <div>
-            <h2 className="text-2xl font-bold">Laboratorio de {areaName}</h2>
+            <h2 className="text-2xl font-bold">Laboratório de {areaName}</h2>
             <p className="opacity-90 text-sm">Experimentos praticos e divertidos para explorar!</p>
           </div>
           <div className="ml-auto hidden sm:flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm">
@@ -619,7 +619,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                 <div className="flex-1 text-white">
                   <h3 className="text-xl font-bold">{currentExperiment.title}</h3>
                   <p className="text-sm opacity-90">
-                    {showComments ? "Experimento concluido!" : `Passo ${experimentStep + 1} de ${currentExperiment.steps.length}`}
+                    {showComments ? "Experimento concluído!" : `Passo ${experimentStep + 1} de ${currentExperiment.steps.length}`}
                   </p>
                 </div>
                 <Button variant="outline" onClick={finishExperiment} className="bg-white/20 border-white/30 text-white hover:bg-white/30">
@@ -678,7 +678,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                     onClick={nextStep}
                     className={`flex-1 bg-gradient-to-r ${theme.gradient} hover:opacity-90 rounded-xl`}
                   >
-                    {experimentStep < currentExperiment.steps.length - 1 ? "Proximo Passo" : "Finalizar!"}
+                    {experimentStep < currentExperiment.steps.length - 1 ? "Próximo passo" : "Finalizar!"}
                     <Sparkles className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -703,7 +703,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                   onClick={finishExperiment}
                   className={`w-full bg-gradient-to-r ${theme.gradient} hover:opacity-90 rounded-xl`}
                 >
-                  Voltar ao Laboratorio
+                  Voltar ao Laboratório
                 </Button>
               </div>
             )}
