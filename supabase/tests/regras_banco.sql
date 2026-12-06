@@ -98,6 +98,16 @@ select public.__ok('Aluna: não edita likes de comentário',      public.__rows(
 select public.__ok('Aluna: não "desoculta" o próprio comentário', public.__rows($q$update public.experiment_comments set hidden = false where id='33333333-3333-3333-3333-333333333333'$q$) = -1);
 select public.__ok('Aluna: comentário >1000 caracteres é recusado', public.__rows(format($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e',%L)$q$, repeat('a',1001))) = -1);
 select public.__ok('Aluna: não comenta como outra pessoa',      public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a2','e','oi')$q$) = -1);
+
+-- ---- filtro de comentários (ofensas, ódio, ameaças, letras separadas) ----
+select public.__ok('Filtro: bloqueia palavrão',            public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','que merda de experimento')$q$) = -1);
+select public.__ok('Filtro: bloqueia letras separadas',    public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','sua p u t a')$q$) = -1);
+select public.__ok('Filtro: bloqueia racismo',             public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','volta pra senzala')$q$) = -1);
+select public.__ok('Filtro: bloqueia homofobia',           public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','você é um v1ado')$q$) = -1);
+select public.__ok('Filtro: bloqueia machismo',            public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','lugar de mulher é na cozinha')$q$) = -1);
+select public.__ok('Filtro: bloqueia ameaça',              public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','vou te matar')$q$) = -1);
+select public.__ok('Filtro: bloqueia inglês',              public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','what the fuck')$q$) = -1);
+select public.__ok('Filtro: libera ciência normal',        public.__rows($q$insert into public.experiment_comments(user_id,experiment_id,content) values ('00000000-0000-0000-0000-0000000000a1','e','Adorei! O circuito do computador enviado pela professora funcionou, que curiosidade e cálculo legal')$q$) = 1);
 select public.__ok('Aluna: não modera',                         public.__rows($q$select public.moderate_comment('33333333-3333-3333-3333-333333333333','hide')$q$) = -1);
 select public.__ok('Aluna: não remove pessoas',                 public.__rows($q$select public.admin_remove_user('00000000-0000-0000-0000-0000000000a2')$q$) = -1);
 select public.__ok('Storage: aluna não sobe em content-images', public.__rows($q$insert into storage.objects(bucket_id,name) values ('content-images','x.png')$q$) = -1);

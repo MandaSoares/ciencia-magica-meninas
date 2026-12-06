@@ -1,3 +1,5 @@
+import { WomanAvatar } from "@/components/WomanAvatar";
+import { RichText } from "@/components/RichText";
 import { useState } from "react";
 import type { ActivityKind } from "@/hooks/useUserProgress";
 import { Card } from "@/components/ui/card";
@@ -122,13 +124,9 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
         </Button>
 
         <Card className="overflow-hidden animate-pop-in">
-          <div className={`h-52 bg-gradient-to-br ${currentAreaMeta.gradient} flex items-center justify-center relative`}>
+          <div className={`h-64 sm:h-72 bg-gradient-to-br ${currentAreaMeta.gradient} flex items-center justify-center relative`}>
             <div className="absolute inset-0 bg-black/10" />
-            <img
-              src={selectedWoman.image}
-              alt={selectedWoman.name}
-              className="w-36 h-36 rounded-full object-cover border-4 border-white shadow-2xl relative z-10 animate-pop-in"
-            />
+            <WomanAvatar name={selectedWoman.name} src={selectedWoman.image} gradient={currentAreaMeta.gradient} className="relative z-10 h-44 w-44 rounded-full border-4 border-white shadow-2xl sm:h-52 sm:w-52 animate-pop-in" />
           </div>
           <div className="p-6 -mt-4 relative">
             <div className="flex items-center gap-2 mb-3">
@@ -145,7 +143,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
               <Star className="w-5 h-5 text-yellow-500" />
               Historia Completa
             </h3>
-            <p className="text-gray-600 leading-relaxed">{selectedWoman.story}</p>
+            <RichText text={selectedWoman.story} />
           </div>
         </Card>
 
@@ -185,14 +183,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
               style={{ animationDelay: `${index * 0.1}s` }}
               onClick={() => handleSelectWoman(woman)}
             >
-              <div className="h-36 overflow-hidden relative">
-                <img
-                  src={woman.image}
-                  alt={woman.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
+              <WomanAvatar name={woman.name} src={woman.image} gradient={currentAreaMeta.gradient} className="h-56 sm:h-64" imgClassName="group-hover:scale-105 transition-transform duration-500" />
               <div className="p-4">
                 <h4 className="font-bold text-gray-800 mb-1">{woman.name}</h4>
                 <p className="text-sm text-gray-500 mb-3 line-clamp-2">{woman.achievement}</p>
