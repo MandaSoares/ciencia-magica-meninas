@@ -89,7 +89,7 @@ select public.__ok('Aluna: não se promove (insert user_roles)', public.__rows($
 select public.__ok('Aluna: não vira admin via RPC',             public.__rows($q$select public.set_user_role('00000000-0000-0000-0000-0000000000a1','admin')$q$) = -1);
 select public.__ok('Aluna: não convida',                        public.__rows($q$select public.invite_staff('x@y.com','admin')$q$) = -1);
 select public.__ok('Aluna: não vê rascunhos do blog',           (select count(*) from public.blog_posts where not published) = 0);
-select public.__ok('Aluna: vê post publicado',                  (select count(*) from public.blog_posts where published) = 1);
+select public.__ok('Aluna: vê post publicado',                  (select count(*) from public.blog_posts where id='11111111-1111-1111-1111-111111111111') = 1 and (select count(*) from public.blog_posts where not published) = 0);
 select public.__ok('Aluna: não vê perfil de outra',             (select count(*) from public.profiles where id = :S2) = 0);
 select public.__ok('Aluna: vê o próprio perfil',                (select count(*) from public.profiles where id = :S1) = 1);
 select public.__ok('Aluna: não grava progresso de outra',       public.__rows($q$insert into public.completed_lessons(user_id,stem_area,lesson_id) values ('00000000-0000-0000-0000-0000000000a2','science',1)$q$) = -1);
