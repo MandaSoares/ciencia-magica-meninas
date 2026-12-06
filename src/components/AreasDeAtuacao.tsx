@@ -32,12 +32,12 @@ interface AreasDeAtuacaoProps {
 // Map area keys to area data
 const areaMetadata: Record<string, { name: string; icon: string; color: string; gradient: string; light: string; description: string }> = {
   science: {
-    name: "Ciencias",
+    name: "Ciências",
     icon: "🔬",
     color: "bg-green-500",
     gradient: "from-emerald-500 to-teal-500",
     light: "from-emerald-50 to-teal-50",
-    description: "Explore o mundo atraves da pesquisa e descoberta"
+    description: "Explore o mundo através da pesquisa e descoberta"
   },
   technology: {
     name: "Tecnologia",
@@ -53,10 +53,10 @@ const areaMetadata: Record<string, { name: string; icon: string; color: string; 
     color: "bg-orange-500",
     gradient: "from-orange-500 to-amber-500",
     light: "from-orange-50 to-amber-50",
-    description: "Construa solucoes para problemas do mundo real"
+    description: "Construa soluções para problemas do mundo real"
   },
   math: {
-    name: "Matematica",
+    name: "Matemática",
     icon: "📐",
     color: "bg-purple-500",
     gradient: "from-purple-500 to-violet-500",
@@ -141,7 +141,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
             </div>
             <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
               <Star className="w-5 h-5 text-yellow-500" />
-              Historia Completa
+              História Completa
             </h3>
             <RichText text={selectedWoman.story} />
           </div>
@@ -188,7 +188,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
                 <h4 className="font-bold text-gray-800 mb-1">{woman.name}</h4>
                 <p className="text-sm text-gray-500 mb-3 line-clamp-2">{woman.achievement}</p>
                 <Button className={`w-full bg-gradient-to-r ${currentAreaMeta.gradient} hover:opacity-90 rounded-xl`}>
-                  Ler Historia
+                  Ler história
                   <ChevronRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -215,7 +215,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
             {currentAreaMeta.icon}
           </div>
           <div>
-            <h2 className="text-2xl font-bold">Areas de Atuacao em {currentAreaMeta.name}</h2>
+            <h2 className="text-2xl font-bold">Áreas de Atuação em {currentAreaMeta.name}</h2>
             <p className="opacity-90 text-sm">{currentAreaMeta.description}</p>
           </div>
         </div>
@@ -282,7 +282,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full">
                     <Users className="w-3.5 h-3.5" />
-                    {career.women.length} inspiracoes
+                    {career.women.length} inspirações
                   </span>
                   <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${currentAreaMeta.light} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                     <ChevronRight className="w-4 h-4 text-gray-500" />
