@@ -336,7 +336,7 @@ export const CarreirasSection = ({ area }: { area: AreaKey }) => {
     title: c.name,
     description: plainText(c.description),
     visual: "💼",
-    meta: [c.salaryRange || "Salário não informado"],
+    meta: c.salaryRange ? [c.salaryRange] : [],
     locked: c.dbId.startsWith("fallback-"),
     extra:
       c.women.length > 0 ? (
