@@ -50,6 +50,15 @@ export const RichText = ({ text, className }: { text: string; className?: string
       {blocks.map((block, bi) => {
         const lines = block.split("\n");
 
+        if (/^```/.test(block) && /```$/.test(block)) {
+          const code = block.replace(/^```[a-z]*\n?/, "").replace(/\n?```$/, "");
+          return (
+            <pre key={bi} className="overflow-x-auto rounded-2xl bg-gray-900 p-4 text-[13px] leading-6 text-pink-100 sm:text-sm">
+              <code>{code}</code>
+            </pre>
+          );
+        }
+
         const callout = /^!(dica|atenção|atencao|curiosidade|exemplo|desafio):\s*([\s\S]*)$/i.exec(block);
         if (callout) {
           const key = callout[1].toLowerCase().replace("atencao", "atenção");
