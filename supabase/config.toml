@@ -31,3 +31,7 @@ max_frequency = "60s"
 # [auth.email.template.recovery]
 # subject = "Criar uma nova senha no Conscientistas"
 # content_path = "./supabase/templates/recovery.html"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

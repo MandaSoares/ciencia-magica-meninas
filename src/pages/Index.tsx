@@ -15,6 +15,8 @@ import { LandingPage } from "@/components/LandingPage";
 import { Login } from "@/components/Login";
 import { ForgotPassword } from "@/components/ForgotPassword";
 import { StaffWorkspace } from "@/components/staff/StaffWorkspace";
+import { StaffMfaGate } from "@/components/auth/StaffMfaGate";
+import { useStaffMfa } from "@/hooks/useStaffMfa";
 import { AreaSelection } from "@/components/AreaSelection";
 import { Footer } from "@/components/Footer";
 import { StemBackdrop } from "@/components/StemBackdrop";
@@ -34,6 +36,8 @@ type FooterPage = 'about' | 'blog' | null;
 const AppContent = () => {
   const { user, profile, loading: authLoading, signOut, updateProfile, isPasswordRecovery, clearPasswordRecovery, linkNotice, clearLinkNotice } = useAuth();
   const { isAdmin, isEditor, loading: adminLoading } = useAdminCheck();
+  // Equipe (admin/editora) só entra com 2FA; o banco também exige (migração mfa_equipe)
+  const mfa = useStaffMfa(Boolean(user) && isEditor);
   const [activeSection, setActiveSection] = useState("dashboard");
   const [authView, setAuthView] = useState<AuthView>('landing');
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
@@ -343,6 +347,11 @@ const AppContent = () => {
         onComplete={handleInterestSelectionComplete}
       />
     );
+  }
+
+  // 2FA obrigatório para a equipe: nada do painel (nem a visão de estudante) abre antes disso
+  if (user && isEditor && mfa.state.status !== "ok") {
+    return <StaffMfaGate state={mfa.state} onVerified={mfa.onVerified} onRetry={mfa.refresh} onLogout={handleLogout} />;
   }
 
   // Painel da equipe (administradora e editora)
