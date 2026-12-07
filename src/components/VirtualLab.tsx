@@ -1,3 +1,4 @@
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import type { ActivityKind } from "@/hooks/useUserProgress";
@@ -357,6 +358,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
   const [completedExperiments, setCompletedExperiments] = useState<Set<string>>(new Set());
   const [showComments, setShowComments] = useState(false);
   const [showSafetyWarning, setShowSafetyWarning] = useState(true);
+  useScrollToTop(activeExperiment, experimentStep, showSafetyWarning, showVideoIntro, showComments);
   const [deleteExperimentId, setDeleteExperimentId] = useState<string | null>(null);
   const [editingExperiment, setEditingExperiment] = useState<Experiment | null>(null);
   

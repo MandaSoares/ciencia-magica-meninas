@@ -1,5 +1,6 @@
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { RichText } from "@/components/RichText";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,12 @@ export const LessonContent = ({
   const [answerSubmitted, setAnswerSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showEncouragement, setShowEncouragement] = useState(false);
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearRetryTimer = () => {
+    if (retryTimer.current) { clearTimeout(retryTimer.current); retryTimer.current = null; }
+  };
+  useEffect(() => clearRetryTimer, []);
+  useScrollToTop(currentStep);
 
   const progress = ((completedSteps.size) / lessonSteps.length) * 100;
 
@@ -90,6 +97,8 @@ export const LessonContent = ({
     const step = lessonSteps[currentStep];
     const correct = step.correctAnswer === letter;
 
+    // cancela o "limpar resposta errada" pendente: senão ele apaga a escolha nova
+    clearRetryTimer();
     setQuizAnswer(letter);
     setAnswerSubmitted(true);
     setIsCorrect(correct);
@@ -98,17 +107,19 @@ export const LessonContent = ({
       setShowEncouragement(true);
       setTimeout(() => setShowEncouragement(false), 2000);
     } else {
-      setTimeout(() => {
+      retryTimer.current = setTimeout(() => {
         setAnswerSubmitted(false);
         setQuizAnswer(null);
         setIsCorrect(null);
-      }, 1500);
+        retryTimer.current = null;
+      }, 1800);
     }
   };
 
   const handleNextStep = () => {
     if (!isCorrect && lessonSteps[currentStep].type === "quiz") return;
 
+    clearRetryTimer();
     setCompletedSteps((prev) => new Set([...prev, currentStep]));
 
     if (currentStep < lessonSteps.length - 1) {
@@ -123,6 +134,7 @@ export const LessonContent = ({
 
   const handlePreviousStep = () => {
     if (currentStep > 0) {
+      clearRetryTimer();
       setCurrentStep((prev) => prev - 1);
       setQuizAnswer(null);
       setAnswerSubmitted(false);
@@ -296,25 +308,25 @@ export const LessonContent = ({
                           {option.text}
                         </span>
                       </div>
-
-                      {showCorrectResult && (
-                        <div className="mt-3 p-3 bg-green-100 dark:bg-green-500/10 rounded-xl ml-13">
-                          <p className="text-green-700 dark:text-green-300 text-sm font-bold flex items-center gap-2">
-                            <Sparkles className="w-4 h-4" />
-                            {step.explanation || "Perfeito! Você acertou!"}
-                          </p>
-                        </div>
-                      )}
-                      {showIncorrect && (
-                        <div className="mt-3 p-3 bg-red-100 dark:bg-red-500/10 rounded-xl ml-13">
-                          <p className="text-red-700 dark:text-red-300 text-sm font-bold">
-                            Quase lá! Tente novamente.
-                          </p>
-                        </div>
-                      )}
                     </button>
                   );
                 })}
+              </div>
+
+              <div aria-live="polite" className="mt-4 min-h-[3.5rem]">
+                {answerSubmitted && isCorrect && (
+                  <div className="p-4 bg-green-100 dark:bg-green-500/10 rounded-2xl animate-fade-in">
+                    <p className="text-green-700 dark:text-green-300 text-sm font-bold flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 flex-shrink-0" />
+                      {step.explanation || "Perfeito! Você acertou!"}
+                    </p>
+                  </div>
+                )}
+                {answerSubmitted && !isCorrect && (
+                  <div className="p-4 bg-red-100 dark:bg-red-500/10 rounded-2xl animate-fade-in">
+                    <p className="text-red-700 dark:text-red-300 text-sm font-bold">Quase lá! Tente novamente.</p>
+                  </div>
+                )}
               </div>
             </>
           )}
