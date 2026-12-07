@@ -304,6 +304,7 @@ export type Database = {
           time: string | null
           title: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
           color?: string | null
@@ -323,6 +324,7 @@ export type Database = {
           time?: string | null
           title: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           color?: string | null
@@ -342,6 +344,7 @@ export type Database = {
           time?: string | null
           title?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: []
       }

@@ -1,3 +1,4 @@
+import { toSafeYoutubeEmbed } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import type { ActivityKind } from "@/hooks/useUserProgress";
 import { Card } from "@/components/ui/card";
@@ -42,6 +43,7 @@ interface Experiment {
   color: string;
   image: string;
   stepImages: string[];
+  videoUrl?: string;
   area: string;
 }
 
@@ -69,6 +71,7 @@ const mapDbExperimentToLocal = (exp: DbExperiment, area: string): Experiment => 
   color: exp.color,
   image: exp.image,
   stepImages: exp.stepImages,
+  videoUrl: exp.videoUrl,
   area: area,
 });
 
@@ -349,6 +352,7 @@ const areaThemes: Record<string, { gradient: string; light: string; accent: stri
 
 export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "science", completedExperimentIds = new Set() }: VirtualLabProps) => {
   const [activeExperiment, setActiveExperiment] = useState<string | null>(null);
+  const [showVideoIntro, setShowVideoIntro] = useState(false);
   const [experimentStep, setExperimentStep] = useState(0);
   const [completedExperiments, setCompletedExperiments] = useState<Set<string>>(new Set());
   const [showComments, setShowComments] = useState(false);
@@ -399,11 +403,14 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
     setExperimentStep(0);
     setShowComments(false);
     setShowSafetyWarning(true);
+    setShowVideoIntro(false);
     onActivity('experiment_start', experimentId);
   };
 
   const dismissSafetyWarning = () => {
     setShowSafetyWarning(false);
+    const exp = experiments.find(e => e.id === activeExperiment);
+    setShowVideoIntro(Boolean(toSafeYoutubeEmbed(exp?.videoUrl)));
   };
 
   const nextStep = () => {
@@ -609,7 +616,46 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
             </Card>
           )}
 
-          {!showSafetyWarning && (
+          {/* Vídeo de apresentação antes do passo a passo */}
+          {!showSafetyWarning && showVideoIntro && (
+            <Card className="overflow-hidden">
+              <div className={`bg-gradient-to-r ${theme.gradient} p-5 text-white`}>
+                <p className="text-sm opacity-90">Antes de começar</p>
+                <h3 className="text-xl font-bold">Assista como o experimento é feito</h3>
+              </div>
+              <div className="p-6 space-y-4">
+                <div className="aspect-video overflow-hidden rounded-2xl bg-gray-900 shadow-lg">
+                  <iframe
+                    src={toSafeYoutubeEmbed(currentExperiment.videoUrl) ?? undefined}
+                    title={`Vídeo: ${currentExperiment.title}`}
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="h-full w-full"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Veja o vídeo com atenção e separe os materiais. Depois, siga o passo a passo aqui na plataforma, com a explicação científica de cada etapa.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button onClick={() => setShowVideoIntro(false)} className={`bg-gradient-to-r ${theme.gradient} text-white`}>
+                    Já assisti! Ir para o passo a passo
+                  </Button>
+                  <a
+                    href={toSafeYoutubeEmbed(currentExperiment.videoUrl)?.replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=").replace("?rel=0", "")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-gray-500 underline dark:text-gray-400"
+                  >
+                    Não carregou? Abrir no YouTube
+                  </a>
+                </div>
+              </div>
+            </Card>
+          )}
+
+          {!showSafetyWarning && !showVideoIntro && (
           <Card className="overflow-hidden">
             <div className={`bg-gradient-to-r ${theme.gradient} p-5`}>
               <div className="flex items-center gap-4">
