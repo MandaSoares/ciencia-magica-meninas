@@ -2,12 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LessonStep {
-  type: 'video' | 'reading' | 'practice' | 'quiz' | 'inspiration';
+  type: 'video' | 'reading' | 'practice' | 'quiz' | 'inspiration' | 'challenge';
   title: string;
   content: string;
   duration?: string;
   videoUrl?: string;
   correctAnswer?: string;
+  explanation?: string;
+  /** Desafio final digitado (ver src/lib/challenge.ts); editado só pelo banco. */
+  challenge?: import('@/lib/challenge').ChallengeSpec;
 }
 
 export interface PathLevel {

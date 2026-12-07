@@ -2,6 +2,8 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { RichText } from "@/components/RichText";
 import { useState, useRef, useEffect } from "react";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
+import { evaluateChallenge, pickHint, type ChallengeSpec } from "@/lib/challenge";
+import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -17,15 +19,18 @@ import {
   Sparkles,
   Lightbulb,
   Heart,
+  Trophy,
+  Send,
 } from "lucide-react";
 
 interface LessonStep {
-  type: "video" | "reading" | "practice" | "quiz" | "inspiration";
+  type: "video" | "reading" | "practice" | "quiz" | "inspiration" | "challenge";
   title: string;
   content: string;
   videoUrl?: string;
   correctAnswer?: string;
   explanation?: string;
+  challenge?: ChallengeSpec;
 }
 
 interface LessonContentProps {
@@ -41,6 +46,7 @@ const stepColors: Record<string, { bg: string; text: string; icon: string }> = {
   practice: { bg: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-300", icon: "bg-emerald-100 dark:bg-emerald-500/10" },
   quiz: { bg: "bg-purple-500", text: "text-purple-600 dark:text-purple-300", icon: "bg-purple-100 dark:bg-purple-500/10" },
   inspiration: { bg: "bg-amber-500", text: "text-amber-600 dark:text-amber-300", icon: "bg-amber-100 dark:bg-amber-500/10" },
+  challenge: { bg: "bg-orange-500", text: "text-orange-600 dark:text-orange-300", icon: "bg-orange-100 dark:bg-orange-500/10" },
 };
 
 const stepLabels: Record<string, string> = {
@@ -49,6 +55,7 @@ const stepLabels: Record<string, string> = {
   practice: "Prática",
   quiz: "Quiz",
   inspiration: "Inspiração",
+  challenge: "Desafio final",
 };
 
 export const LessonContent = ({
@@ -63,6 +70,18 @@ export const LessonContent = ({
   const [answerSubmitted, setAnswerSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showEncouragement, setShowEncouragement] = useState(false);
+  const [challengeText, setChallengeText] = useState("");
+  const [challengeAttempts, setChallengeAttempts] = useState(0);
+  const [challengeStatus, setChallengeStatus] = useState<"idle" | "hint" | "passed" | "revealed">("idle");
+  const [challengeHint, setChallengeHint] = useState("");
+  const [challengeProgress, setChallengeProgress] = useState<{ matched: number; total: number } | null>(null);
+  const resetChallenge = () => {
+    setChallengeText("");
+    setChallengeAttempts(0);
+    setChallengeStatus("idle");
+    setChallengeHint("");
+    setChallengeProgress(null);
+  };
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearRetryTimer = () => {
     if (retryTimer.current) { clearTimeout(retryTimer.current); retryTimer.current = null; }
@@ -116,8 +135,29 @@ export const LessonContent = ({
     }
   };
 
+  const challengeDone = challengeStatus === "passed" || challengeStatus === "revealed";
+
+  const submitChallenge = () => {
+    const spec = lessonSteps[currentStep].challenge;
+    if (!spec || !challengeText.trim()) return;
+    const result = evaluateChallenge(challengeText, spec);
+    const attempt = challengeAttempts + 1;
+    setChallengeAttempts(attempt);
+    setChallengeProgress({ matched: result.matched, total: result.total });
+    if (result.passed) {
+      setChallengeStatus("passed");
+      setChallengeHint("");
+      setShowEncouragement(true);
+      setTimeout(() => setShowEncouragement(false), 2000);
+    } else {
+      setChallengeStatus("hint");
+      setChallengeHint(pickHint(result, attempt));
+    }
+  };
+
   const handleNextStep = () => {
     if (!isCorrect && lessonSteps[currentStep].type === "quiz") return;
+    if (lessonSteps[currentStep].type === "challenge" && !challengeDone) return;
 
     clearRetryTimer();
     setCompletedSteps((prev) => new Set([...prev, currentStep]));
@@ -127,6 +167,7 @@ export const LessonContent = ({
       setQuizAnswer(null);
       setAnswerSubmitted(false);
       setIsCorrect(null);
+      resetChallenge();
     } else {
       onComplete();
     }
@@ -139,6 +180,7 @@ export const LessonContent = ({
       setQuizAnswer(null);
       setAnswerSubmitted(false);
       setIsCorrect(null);
+      resetChallenge();
     }
   };
 
@@ -152,6 +194,7 @@ export const LessonContent = ({
       case "practice": return PenTool;
       case "quiz": return Lightbulb;
       case "inspiration": return Heart;
+      case "challenge": return Trophy;
       default: return BookOpen;
     }
   };
@@ -231,6 +274,14 @@ export const LessonContent = ({
                   allowFullScreen
                 />
               </div>
+              <a
+                href={toSafeYoutubeEmbed(step.videoUrl)?.replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=").replace("?rel=0", "")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm text-gray-500 underline dark:text-gray-400"
+              >
+                O vídeo não carregou? Abrir no YouTube
+              </a>
             </div>
           )}
 
@@ -249,6 +300,75 @@ export const LessonContent = ({
                   </div>
                 )}
                 <RichText text={step.content} />
+              </div>
+            </div>
+          )}
+
+          {/* Desafio final: resposta digitada, com dicas a cada tentativa */}
+          {step.type === "challenge" && step.challenge && (
+            <div className="mt-6 space-y-4">
+              <label htmlFor="challenge-answer" className="block text-sm font-bold text-gray-700 dark:text-gray-200">
+                Sua resposta
+              </label>
+              <Textarea
+                id="challenge-answer"
+                value={challengeText}
+                onChange={(e) => setChallengeText(e.target.value)}
+                disabled={challengeStatus === "passed"}
+                rows={5}
+                placeholder="Escreva aqui a sua resposta..."
+                className="rounded-2xl text-base"
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  onClick={submitChallenge}
+                  disabled={!challengeText.trim() || challengeStatus === "passed"}
+                  className="rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 px-6 py-5 text-base font-bold text-white"
+                >
+                  <Send className="mr-2 h-4 w-4" />
+                  Enviar desafio
+                </Button>
+                {challengeAttempts >= 3 && !challengeDone && (
+                  <Button
+                    variant="outline"
+                    onClick={() => setChallengeStatus("revealed")}
+                    className="rounded-xl"
+                  >
+                    Ver exemplo e continuar
+                  </Button>
+                )}
+              </div>
+
+              <div aria-live="polite" className="min-h-[3.5rem]">
+                {challengeStatus === "hint" && (
+                  <div className="animate-fade-in rounded-2xl bg-amber-100 p-4 dark:bg-amber-500/10">
+                    <p className="text-sm font-bold text-amber-800 dark:text-amber-300">
+                      Quase lá! {challengeProgress && challengeProgress.matched > 0 ? `Você já acertou ${challengeProgress.matched} de ${challengeProgress.total} partes. ` : ""}Dica:
+                    </p>
+                    <p className="mt-1 text-sm text-amber-800 dark:text-amber-300">{challengeHint}</p>
+                  </div>
+                )}
+                {challengeStatus === "passed" && (
+                  <div className="animate-fade-in rounded-2xl bg-green-100 p-4 dark:bg-green-500/10">
+                    <p className="flex items-center gap-2 text-sm font-bold text-green-700 dark:text-green-300">
+                      <Sparkles className="h-4 w-4 flex-shrink-0" />
+                      Desafio concluído! Mandou muito bem.
+                    </p>
+                    <p className="mt-2 text-sm text-green-800 dark:text-green-300">
+                      <span className="font-bold">Exemplo de resposta:</span> {step.challenge.example}
+                    </p>
+                  </div>
+                )}
+                {challengeStatus === "revealed" && (
+                  <div className="animate-fade-in rounded-2xl bg-blue-100 p-4 dark:bg-blue-500/10">
+                    <p className="text-sm text-blue-800 dark:text-blue-300">
+                      <span className="font-bold">Exemplo de resposta:</span> {step.challenge.example}
+                    </p>
+                    <p className="mt-1 text-sm text-blue-800 dark:text-blue-300">
+                      Releia a explicação, compare com a sua resposta e siga em frente. Você pode voltar e tentar de novo quando quiser.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -349,7 +469,8 @@ export const LessonContent = ({
             className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-xl px-6 py-5 text-base font-bold shadow-lg shadow-purple-200"
             disabled={
               (step.type === "quiz" && !answerSubmitted) ||
-              (step.type === "quiz" && !isCorrect)
+              (step.type === "quiz" && !isCorrect) ||
+              (step.type === "challenge" && !challengeDone)
             }
           >
             {currentStep < lessonSteps.length - 1 ? (
@@ -360,7 +481,7 @@ export const LessonContent = ({
             ) : (
               <>
                 <Award className="w-5 h-5 mr-2" />
-                Concluir Lição
+                Encerrar trilha
               </>
             )}
           </Button>

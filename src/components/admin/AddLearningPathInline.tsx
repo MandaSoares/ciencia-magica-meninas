@@ -17,7 +17,7 @@ interface AddLearningPathInlineProps {
 }
 
 interface LessonStep {
-  type: 'video' | 'reading' | 'practice' | 'quiz' | 'inspiration';
+  type: 'video' | 'reading' | 'practice' | 'quiz' | 'inspiration' | 'challenge';
   title: string;
   content: string;
   duration?: string;
