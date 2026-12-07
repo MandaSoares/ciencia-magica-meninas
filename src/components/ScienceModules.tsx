@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { useState, useEffect, useRef } from "react";
 import type { ActivityKind } from "@/hooks/useUserProgress";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -107,6 +108,11 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
   const [showForumComments, setShowForumComments] = useState(false);
   const [showInstructorOpinion, setShowInstructorOpinion] = useState(false);
   const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearRetryTimer = () => {
+    if (retryTimer.current) { clearTimeout(retryTimer.current); retryTimer.current = null; }
+  };
+  useEffect(() => clearRetryTimer, []);
   const [answerSubmitted, setAnswerSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [deleteModuleId, setDeleteModuleId] = useState<string | null>(null);
@@ -151,6 +157,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
   }, [completedModuleIds]);
 
   const startModule = (module: Module) => {
+    clearRetryTimer();
     setActiveModule(module);
     setActiveContentIndex(moduleProgress[module.id] || 0);
     setShowProject(false);
@@ -162,6 +169,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
 
   const previousContent = () => {
     if (activeContentIndex > 0) {
+      clearRetryTimer();
       setActiveContentIndex(prev => prev - 1);
       setQuizAnswer(null);
       setAnswerSubmitted(false);
@@ -177,6 +185,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
       return;
     }
 
+    clearRetryTimer();
     if (activeContentIndex < activeModule.lessons.length - 1) {
       setActiveContentIndex(prev => prev + 1);
       setModuleProgress(prev => ({
@@ -236,19 +245,25 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
     const currentContent = activeModule?.lessons[activeContentIndex];
     const correct = currentContent?.correctAnswer === letter;
     
+    // cancela o "limpar resposta errada" pendente: senão ele apaga a escolha nova
+    clearRetryTimer();
     setQuizAnswer(letter);
     setAnswerSubmitted(true);
     setIsCorrect(correct);
-    
+
     // Se errou, permite tentar novamente
     if (!correct) {
-      setTimeout(() => {
+      retryTimer.current = setTimeout(() => {
         setAnswerSubmitted(false);
-      }, 1500);
+        setQuizAnswer(null);
+        setIsCorrect(null);
+        retryTimer.current = null;
+      }, 1800);
     }
   };
 
   const currentContent = activeModule?.lessons[activeContentIndex];
+  useScrollToTop(activeContentIndex, activeModule?.id, showProject, showCertificate);
 
   // Vista do projeto final (Desafio)
   if (showProject && activeModule) {
@@ -436,7 +451,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                 </div>
               </div>
               
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3 mb-3">
                 {quizData.options.map((option) => {
                   const isSelected = quizAnswer === option.letter;
                   const showCorrect = answerSubmitted && isCorrect && isSelected;
@@ -473,24 +488,22 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                           {option.text}
                         </span>
                       </div>
-                      
-                      {showCorrect && (
-                        <div className="mt-3 p-3 bg-green-200 dark:bg-green-500/20 rounded border border-green-400 ml-11">
-                          <p className="text-green-800 dark:text-green-300 text-sm font-medium">
-                            Correta! Parabéns, você acertou!
-                          </p>
-                        </div>
-                      )}
-                      {showIncorrect && (
-                        <div className="mt-3 p-3 bg-red-200 dark:bg-red-500/20 rounded border border-red-400 ml-11">
-                          <p className="text-red-800 dark:text-red-300 text-sm font-medium">
-                            Incorreta. Tente novamente!
-                          </p>
-                        </div>
-                      )}
                     </button>
                   );
                 })}
+              </div>
+
+              <div aria-live="polite" className="mb-6 min-h-[3.5rem]">
+                {answerSubmitted && isCorrect && (
+                  <div className="p-4 bg-green-200 dark:bg-green-500/20 rounded-lg border border-green-400 animate-fade-in">
+                    <p className="text-green-800 dark:text-green-300 text-sm font-medium">Correta! Parabéns, você acertou!</p>
+                  </div>
+                )}
+                {answerSubmitted && !isCorrect && (
+                  <div className="p-4 bg-red-200 dark:bg-red-500/20 rounded-lg border border-red-400 animate-fade-in">
+                    <p className="text-red-800 dark:text-red-300 text-sm font-medium">Incorreta. Tente novamente!</p>
+                  </div>
+                )}
               </div>
             </>
           )}

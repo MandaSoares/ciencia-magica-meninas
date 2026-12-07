@@ -1,3 +1,4 @@
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Navigation } from "@/components/Navigation";
@@ -39,6 +40,7 @@ const AppContent = () => {
   // Equipe (admin/editora) só entra com 2FA; o banco também exige (migração mfa_equipe)
   const mfa = useStaffMfa(Boolean(user) && isEditor);
   const [activeSection, setActiveSection] = useState("dashboard");
+  useScrollToTop(activeSection);
   const [authView, setAuthView] = useState<AuthView>('landing');
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
   const [showAddAreaModal, setShowAddAreaModal] = useState(false);

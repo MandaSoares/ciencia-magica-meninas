@@ -1,3 +1,4 @@
+import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -67,6 +68,7 @@ export const LearningPath = ({
   const [currentLevel, setCurrentLevel] = useState<number | null>(null);
   const [showLesson, setShowLesson] = useState(false);
   const [showLevelComplete, setShowLevelComplete] = useState(false);
+  useScrollToTop(showLesson, showLevelComplete);
   const [completedLevelData, setCompletedLevelData] = useState<PathLevel | null>(null);
   const [deleteLevelId, setDeleteLevelId] = useState<string | null>(null);
   const [editingLevel, setEditingLevel] = useState<PathLevel | null>(null);
