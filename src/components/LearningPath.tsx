@@ -107,6 +107,8 @@ export const LearningPath = ({
     setCompletedLevels(completedLessons);
   }, [completedLessons]);
 
+  const [replayLevelId, setReplayLevelId] = useState<number | null>(null);
+
   const startLevel = (levelId: number) => {
     if (isLevelUnlocked(levelId)) {
       setCurrentLevel(levelId);
@@ -128,11 +130,12 @@ export const LearningPath = ({
     if (currentLevel) {
       const level = pathLevels.find((l) => l.id === currentLevel);
       if (level) {
+        const firstTime = !completedLevels.has(currentLevel);
         setCompletedLevels((prev) => new Set([...prev, currentLevel]));
         setShowLesson(false);
         setCompletedLevelData(level);
         setShowLevelComplete(true);
-        onLessonComplete(currentLevel);
+        if (firstTime) onLessonComplete(currentLevel);
       }
     }
   };
@@ -238,7 +241,11 @@ export const LearningPath = ({
                   style={{ transform: `translateX(${offset * 0.6}px)` }}
                 >
                   <button
-                    onClick={() => unlocked && startLevel(level.id)}
+                    onClick={() => {
+                      if (!unlocked) return;
+                      if (completed) setReplayLevelId(level.id);
+                      else startLevel(level.id);
+                    }}
                     disabled={!unlocked}
                     className={`
                       relative group flex flex-col items-center gap-2 p-1 transition-all duration-300
@@ -350,6 +357,29 @@ export const LearningPath = ({
           que sao cursos mais completos com projetos finais e certificados.
         </p>
       </Card>
+
+      <AlertDialog open={replayLevelId !== null} onOpenChange={(open) => !open && setReplayLevelId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Tem certeza que quer fazer essa trilha novamente?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Suas respostas somem e você recomeça do primeiro passo. Seus pontos já ganhos continuam.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Não</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const id = replayLevelId;
+                setReplayLevelId(null);
+                if (id !== null) startLevel(id);
+              }}
+            >
+              Sim
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={!!deleteLevelId} onOpenChange={() => setDeleteLevelId(null)}>
         <AlertDialogContent>
