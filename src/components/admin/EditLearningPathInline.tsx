@@ -196,9 +196,9 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 bg-white">
+      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 bg-white dark:bg-white/[0.05]">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-bold text-gray-800">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">
             Editar Nível: {level.title}
           </h3>
           <Button variant="ghost" size="sm" onClick={onClose}>
@@ -252,13 +252,13 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
                     const Icon = typeInfo?.icon || BookOpen;
                     const isEditing = editingLessonIndex === index;
                     return (
-                      <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${isEditing ? 'bg-purple-100 ring-2 ring-purple-500' : 'bg-gray-50'}`}>
+                      <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${isEditing ? 'bg-purple-100 dark:bg-purple-500/10 ring-2 ring-purple-500' : 'bg-gray-50 dark:bg-white/[0.06]'}`}>
                         <div className={`w-8 h-8 ${typeInfo?.color} rounded flex items-center justify-center`}>
                           <Icon className="w-4 h-4 text-white" />
                         </div>
                         <div className="flex-1">
-                          <p className="font-medium text-gray-800">{lesson.title}</p>
-                          <p className="text-xs text-gray-500">{typeInfo?.label} • {lesson.duration || "10 min"}</p>
+                          <p className="font-medium text-gray-800 dark:text-gray-100">{lesson.title}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{typeInfo?.label} • {lesson.duration || "10 min"}</p>
                         </div>
                         <Button variant="ghost" size="sm" onClick={() => loadLessonForEdit(lesson, index)}>
                           <Edit2 className="w-4 h-4 text-blue-500" />
@@ -273,8 +273,8 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
               </div>
             )}
 
-            <Card className="p-4 bg-purple-50 border-purple-200">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <Card className="p-4 bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-400/25">
+              <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">
                 {editingLessonIndex !== null ? `Editando Lição ${editingLessonIndex + 1}` : 'Adicionar Nova Lição'}
               </h4>
               
@@ -288,7 +288,7 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
                       className={`p-3 rounded-lg flex flex-col items-center gap-1 transition-all ${
                         lessonType === type.value 
                           ? `${type.color} text-white` 
-                          : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                          : 'bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/[0.06]'
                       }`}
                     >
                       <Icon className="w-5 h-5" />

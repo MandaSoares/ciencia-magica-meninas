@@ -204,29 +204,29 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
     return (
       <Card 
         onClick={() => setIsEditing(true)}
-        className="p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 bg-purple-50/50 flex flex-col items-center justify-center min-h-[280px]"
+        className="p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 dark:border-purple-400/25 bg-purple-50/50 dark:bg-purple-500/10 flex flex-col items-center justify-center min-h-[280px]"
       >
         <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-4">
           <Plus className="w-8 h-8 text-white" />
         </div>
-        <span className="text-purple-600 font-semibold text-lg">Novo Experimento</span>
+        <span className="text-purple-600 dark:text-purple-300 font-semibold text-lg">Novo Experimento</span>
         <span className="text-purple-400 text-sm mt-1">Clique para adicionar</span>
       </Card>
     );
   }
 
   return (
-    <Card className="col-span-full p-6 border-2 border-purple-300 bg-white animate-fade-in">
+    <Card className="col-span-full p-6 border-2 border-purple-300 dark:border-purple-400/25 bg-white dark:bg-white/[0.05] animate-fade-in">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <h3 className="text-xl font-bold text-gray-800">Novo Experimento</h3>
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">Novo Experimento</h3>
           <div className="flex gap-2">
             {stepLabels.map((label, i) => (
               <div 
                 key={label} 
                 className={`px-3 py-1 rounded-full text-sm font-medium transition-all ${
                   currentStepIndex === i ? 'bg-purple-500 text-white' : 
-                  currentStepIndex > i ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-500'
+                  currentStepIndex > i ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400'
                 }`}
               >
                 {label}
@@ -300,12 +300,12 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
       {currentStepIndex === 1 && (
         <div className="space-y-4">
           <div className="text-center text-6xl mb-4">{emoji}</div>
-          <h4 className="font-semibold text-gray-800">Materiais necessários para: {title}</h4>
+          <h4 className="font-semibold text-gray-800 dark:text-gray-100">Materiais necessários para: {title}</h4>
           
           {materials.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
               {materials.map((material, index) => (
-                <span key={index} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full flex items-center gap-2">
+                <span key={index} className="px-3 py-1 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 rounded-full flex items-center gap-2">
                   {material}
                   <button onClick={() => removeMaterial(index)} className="hover:text-red-500">
                     <X className="w-3 h-3" />
@@ -343,14 +343,14 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
 
       {currentStepIndex === 2 && (
         <div className="space-y-4">
-          <h4 className="font-semibold text-gray-800">Passos do experimento: {title}</h4>
+          <h4 className="font-semibold text-gray-800 dark:text-gray-100">Passos do experimento: {title}</h4>
           
           {steps.length > 0 && (
             <div className="space-y-2 mb-4">
               {steps.map((step, index) => {
                 const isUrl = step.emoji?.startsWith("http");
                 return (
-                  <div key={index} className={`flex items-start gap-3 p-3 rounded-lg ${editingStepIndex === index ? 'bg-purple-100 border-2 border-purple-300' : 'bg-gray-50'}`}>
+                  <div key={index} className={`flex items-start gap-3 p-3 rounded-lg ${editingStepIndex === index ? 'bg-purple-100 dark:bg-purple-500/10 border-2 border-purple-300 dark:border-purple-400/25' : 'bg-gray-50 dark:bg-white/[0.06]'}`}>
                     <div className="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                       {index + 1}
                     </div>
@@ -359,7 +359,7 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
                     ) : (
                       <span className="text-xl flex-shrink-0">{step.emoji}</span>
                     )}
-                    <p className="flex-1 text-gray-700">{step.text}</p>
+                    <p className="flex-1 text-gray-700 dark:text-gray-200">{step.text}</p>
                     <Button variant="ghost" size="sm" onClick={() => editStep(index)}>
                       <Edit className="w-4 h-4 text-blue-500" />
                     </Button>

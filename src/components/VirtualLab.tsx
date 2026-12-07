@@ -341,10 +341,10 @@ const getExperimentsByArea = (area: string, dbExperiments: DbExperiment[]): Expe
 };
 
 const areaThemes: Record<string, { gradient: string; light: string; accent: string; emoji: string }> = {
-  science: { gradient: "from-emerald-500 to-teal-500", light: "from-emerald-50 to-teal-50", accent: "text-emerald-600", emoji: "🔬" },
-  technology: { gradient: "from-blue-500 to-indigo-500", light: "from-blue-50 to-indigo-50", accent: "text-blue-600", emoji: "💻" },
-  engineering: { gradient: "from-orange-500 to-amber-500", light: "from-orange-50 to-amber-50", accent: "text-orange-600", emoji: "⚙️" },
-  math: { gradient: "from-purple-500 to-violet-500", light: "from-purple-50 to-violet-50", accent: "text-purple-600", emoji: "📐" },
+  science: { gradient: "from-emerald-500 to-teal-500", light: "from-emerald-50 dark:from-emerald-950/40 to-teal-50 dark:to-teal-950/40", accent: "text-emerald-600 dark:text-emerald-300", emoji: "🔬" },
+  technology: { gradient: "from-blue-500 to-indigo-500", light: "from-blue-50 dark:from-blue-950/40 to-indigo-50 dark:to-indigo-950/40", accent: "text-blue-600 dark:text-blue-300", emoji: "💻" },
+  engineering: { gradient: "from-orange-500 to-amber-500", light: "from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40", accent: "text-orange-600 dark:text-orange-300", emoji: "⚙️" },
+  math: { gradient: "from-purple-500 to-violet-500", light: "from-purple-50 dark:from-purple-950/40 to-violet-50 dark:to-violet-950/40", accent: "text-purple-600 dark:text-purple-300", emoji: "📐" },
 };
 
 export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "science", completedExperimentIds = new Set() }: VirtualLabProps) => {
@@ -439,14 +439,14 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
     <div className="space-y-6">
       <div className={`bg-gradient-to-r ${theme.gradient} rounded-2xl p-6 text-white animate-slide-up shadow-lg`}>
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-sm animate-float">
+          <div className="w-14 h-14 bg-white/20 dark:bg-white/[0.05] rounded-2xl flex items-center justify-center text-3xl backdrop-blur-sm animate-float">
             {theme.emoji}
           </div>
           <div>
             <h2 className="text-2xl font-bold">Laboratório de {areaName}</h2>
             <p className="opacity-90 text-sm">Experimentos práticos e divertidos para explorar!</p>
           </div>
-          <div className="ml-auto hidden sm:flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm">
+          <div className="ml-auto hidden sm:flex items-center gap-2 bg-white/20 dark:bg-white/[0.05] rounded-full px-4 py-2 backdrop-blur-sm">
             <Beaker className="w-4 h-4" />
             <span className="text-sm font-semibold">{experiments.length} experimentos</span>
           </div>
@@ -479,38 +479,38 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
 
                   <div className="px-5 pb-5">
                     <div className="flex items-center justify-between mb-1.5">
-                      <h3 className="text-lg font-bold text-gray-800 line-clamp-1">{experiment.title}</h3>
+                      <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 line-clamp-1">{experiment.title}</h3>
                       {isCompleted && <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />}
                     </div>
 
-                    <p className="text-gray-500 text-sm mb-3 line-clamp-2">{experiment.description}</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm mb-3 line-clamp-2">{experiment.description}</p>
 
                     <div className="flex gap-2 mb-3 flex-wrap">
                       <span className={cn(
                         "px-2.5 py-1 rounded-full text-xs font-semibold",
-                        experiment.difficulty === 'Fácil' ? 'bg-green-100 text-green-700' :
-                        experiment.difficulty === 'Médio' ? 'bg-amber-100 text-amber-700' :
-                        'bg-red-100 text-red-700'
+                        experiment.difficulty === 'Fácil' ? 'bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-300' :
+                        experiment.difficulty === 'Médio' ? 'bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300' :
+                        'bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-300'
                       )}>
                         {experiment.difficulty}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400 flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {experiment.time}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-600">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-300">
                         {experiment.materials.length} materiais
                       </span>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {experiment.materials.slice(0, 3).map((material, index) => (
-                        <span key={index} className="px-2 py-0.5 bg-gray-50 border border-gray-100 rounded-full text-xs text-gray-600">
+                        <span key={index} className="px-2 py-0.5 bg-gray-50 dark:bg-white/[0.06] border border-gray-100 dark:border-white/10 rounded-full text-xs text-gray-600 dark:text-gray-400">
                           {material}
                         </span>
                       ))}
                       {experiment.materials.length > 3 && (
-                        <span className="px-2 py-0.5 bg-gray-50 border border-gray-100 rounded-full text-xs text-gray-400">
+                        <span className="px-2 py-0.5 bg-gray-50 dark:bg-white/[0.06] border border-gray-100 dark:border-white/10 rounded-full text-xs text-gray-400">
                           +{experiment.materials.length - 3}
                         </span>
                       )}
@@ -530,7 +530,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-8 w-8 p-0 bg-white/90 backdrop-blur-sm"
+                        className="h-8 w-8 p-0 bg-white/90 dark:bg-white/[0.05] backdrop-blur-sm"
                         onClick={(e) => {
                           e.stopPropagation();
                           setEditingExperiment(experiment);
@@ -563,18 +563,18 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
             />
           </div>
 
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5">
+          <div className="bg-gradient-to-r from-amber-50 dark:from-amber-950/40 to-orange-50 dark:to-orange-950/40 border border-amber-200 dark:border-amber-400/25 rounded-2xl p-5">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-lg">
                 🛡️
               </div>
-              <h3 className="text-lg font-bold text-amber-800">Dicas de Seguranca</h3>
+              <h3 className="text-lg font-bold text-amber-800 dark:text-amber-300">Dicas de Seguranca</h3>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {["Peca ajuda de um adulto", "Use oculos de protecao", "Mantenha tudo organizado", "Lave as maos"].map((tip, i) => (
-                <div key={i} className="flex items-center gap-2 bg-white/60 rounded-xl px-3 py-2.5">
+                <div key={i} className="flex items-center gap-2 bg-white/60 dark:bg-white/[0.05] rounded-xl px-3 py-2.5">
                   <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                  <span className="text-xs text-gray-700 font-medium">{tip}</span>
+                  <span className="text-xs text-gray-700 dark:text-gray-200 font-medium">{tip}</span>
                 </div>
               ))}
             </div>
@@ -584,14 +584,14 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
         <div className="space-y-6">
           {/* Aviso de Segurança */}
           {showSafetyWarning && (
-            <Card className="p-6 bg-yellow-50 border-2 border-yellow-400">
+            <Card className="p-6 bg-yellow-50 dark:bg-yellow-500/10 border-2 border-yellow-400">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
                   <span className="text-2xl">⚠️</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-yellow-800 mb-2">Aviso de Segurança</h3>
-                  <ul className="space-y-2 text-yellow-700">
+                  <h3 className="text-xl font-bold text-yellow-800 dark:text-yellow-300 mb-2">Aviso de Segurança</h3>
+                  <ul className="space-y-2 text-yellow-700 dark:text-yellow-300">
                     <li>✅ Sempre peça ajuda de um adulto antes de começar</li>
                     <li>✅ Use óculos de proteção quando necessário</li>
                     <li>✅ Mantenha o ambiente limpo e organizado</li>
@@ -613,7 +613,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
           <Card className="overflow-hidden">
             <div className={`bg-gradient-to-r ${theme.gradient} p-5`}>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <div className="w-12 h-12 bg-white/20 dark:bg-white/[0.05] rounded-xl flex items-center justify-center backdrop-blur-sm">
                   <currentExperiment.icon className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 text-white">
@@ -622,7 +622,7 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                     {showComments ? "Experimento concluído!" : `Passo ${experimentStep + 1} de ${currentExperiment.steps.length}`}
                   </p>
                 </div>
-                <Button variant="outline" onClick={finishExperiment} className="bg-white/20 border-white/30 text-white hover:bg-white/30">
+                <Button variant="outline" onClick={finishExperiment} className="bg-white/20 dark:bg-white/[0.05] border-white/30 text-white hover:bg-white/30 dark:hover:bg-white/10">
                   Sair
                 </Button>
               </div>
@@ -640,30 +640,30 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
                           ? `bg-gradient-to-r ${theme.gradient} text-white shadow-md`
                           : i === experimentStep
                             ? `bg-gradient-to-r ${theme.gradient} text-white ring-4 ring-purple-200 animate-pulse-glow shadow-lg scale-110`
-                            : "bg-gray-100 text-gray-400 border-2 border-gray-200"
+                            : "bg-gray-100 dark:bg-white/[0.06] text-gray-400 border-2 border-gray-200 dark:border-white/10"
                       )}>
                         {i < experimentStep ? <CheckCircle2 className="w-4 h-4" /> : i + 1}
                       </div>
                       {i < currentExperiment.steps.length - 1 && (
                         <div className={cn(
                           "w-8 h-1 rounded-full transition-all duration-300 mx-0.5",
-                          i < experimentStep ? `bg-gradient-to-r ${theme.gradient}` : "bg-gray-200"
+                          i < experimentStep ? `bg-gradient-to-r ${theme.gradient}` : "bg-gray-200 dark:bg-white/10"
                         )} />
                       )}
                     </div>
                   ))}
                 </div>
 
-                <div className={`bg-gradient-to-br ${theme.light} p-6 rounded-2xl mb-6 border border-gray-100`}>
+                <div className={`bg-gradient-to-br ${theme.light} p-6 rounded-2xl mb-6 border border-gray-100 dark:border-white/10`}>
                   <div className="text-center mb-4">
-                    <div className="inline-flex w-20 h-20 rounded-full bg-white shadow-md items-center justify-center text-5xl animate-pop-in">
+                    <div className="inline-flex w-20 h-20 rounded-full bg-white dark:bg-white/[0.05] shadow-md items-center justify-center text-5xl animate-pop-in">
                       {currentExperiment.stepImages[experimentStep]}
                     </div>
                   </div>
                   <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 bg-gradient-to-r ${theme.gradient} text-white`}>
                     Passo {experimentStep + 1}
                   </div>
-                  <p className="text-gray-700 text-lg leading-relaxed">{currentExperiment.steps[experimentStep]}</p>
+                  <p className="text-gray-700 dark:text-gray-200 text-lg leading-relaxed">{currentExperiment.steps[experimentStep]}</p>
                 </div>
 
                 <div className="flex gap-3">
@@ -687,10 +687,10 @@ export const VirtualLab = ({ onActivity, onExperimentComplete, selectedArea = "s
 
             {showComments && (
               <div className="space-y-6">
-                <div className="text-center py-8 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border border-green-100">
+                <div className="text-center py-8 bg-gradient-to-br from-green-50 dark:from-green-950/40 to-emerald-50 dark:to-emerald-950/40 rounded-2xl border border-green-100 dark:border-green-400/25">
                   <div className="text-6xl mb-4 animate-pop-in">🎉</div>
-                  <h4 className="text-2xl font-bold text-green-700 mb-2">Parabéns!</h4>
-                  <p className="text-gray-600 mb-3">Você concluiu o experimento "{currentExperiment.title}"!</p>
+                  <h4 className="text-2xl font-bold text-green-700 dark:text-green-300 mb-2">Parabéns!</h4>
+                  <p className="text-gray-600 dark:text-gray-400 mb-3">Você concluiu o experimento "{currentExperiment.title}"!</p>
                   <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-400 text-white px-4 py-2 rounded-full font-bold animate-pop-in shadow-md">
                     <Sparkles className="w-4 h-4" />
                     +100 XP

@@ -89,25 +89,25 @@ export const ForumSection = ({ moduleId }: ForumSectionProps) => {
 
   if (loading) {
     return (
-      <div className="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200 flex items-center justify-center">
+      <div className="mb-6 p-4 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-400/25 flex items-center justify-center">
         <Loader2 className="w-6 h-6 animate-spin text-purple-500" />
       </div>
     );
   }
 
   return (
-    <div className="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
-      <h4 className="text-lg font-bold mb-3 text-purple-800">Fórum de Discussão</h4>
-      <p className="text-gray-600 mb-4">Compartilhe suas ideias e veja o que outras meninas estão criando!</p>
+    <div className="mb-6 p-4 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-400/25">
+      <h4 className="text-lg font-bold mb-3 text-purple-800 dark:text-purple-300">Fórum de Discussão</h4>
+      <p className="text-gray-600 dark:text-gray-400 mb-4">Compartilhe suas ideias e veja o que outras meninas estão criando!</p>
       
       {/* Campo para novo comentário */}
-      <div className="mb-4 p-3 bg-white rounded-lg border border-purple-100">
+      <div className="mb-4 p-3 bg-white dark:bg-white/[0.05] rounded-lg border border-purple-100 dark:border-purple-400/25">
         <Textarea
           placeholder="Escreva seu comentário..."
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           maxLength={MAX_COMMENT_LENGTH}
-          className="mb-2 resize-none border-gray-200"
+          className="mb-2 resize-none border-gray-200 dark:border-white/10"
           rows={3}
         />
         <div className="flex items-center justify-between">
@@ -129,10 +129,10 @@ export const ForumSection = ({ moduleId }: ForumSectionProps) => {
       {/* Lista de comentários */}
       <div className="space-y-3 max-h-80 overflow-y-auto">
         {comments.length === 0 ? (
-          <p className="text-center text-gray-500 py-4">Seja a primeira a comentar!</p>
+          <p className="text-center text-gray-500 dark:text-gray-400 py-4">Seja a primeira a comentar!</p>
         ) : (
           comments.map((comment) => (
-            <div key={comment.id} className="p-3 bg-white rounded-lg border border-gray-100">
+            <div key={comment.id} className="p-3 bg-white dark:bg-white/[0.05] rounded-lg border border-gray-100 dark:border-white/10">
               <div className="flex items-start gap-3">
                 <Avatar className="w-8 h-8 flex-shrink-0">
                   <AvatarImage src={comment.user_profile_image || undefined} />
@@ -142,10 +142,10 @@ export const ForumSection = ({ moduleId }: ForumSectionProps) => {
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-medium text-gray-800">{comment.user_name || "Usuária"}</span>
+                    <span className="font-medium text-gray-800 dark:text-gray-100">{comment.user_name || "Usuária"}</span>
                     <span className="text-xs text-gray-400">• {formatTimeAgo(comment.created_at)}</span>
                   </div>
-                  <p className="text-gray-700 text-sm mb-2">{comment.content}</p>
+                  <p className="text-gray-700 dark:text-gray-200 text-sm mb-2">{comment.content}</p>
                   
                   {/* Ações do comentário */}
                   <div className="flex items-center gap-4">
@@ -188,9 +188,9 @@ export const ForumSection = ({ moduleId }: ForumSectionProps) => {
 
                   {/* Respostas */}
                   {comment.replies && comment.replies.length > 0 && (
-                    <div className="mt-3 ml-4 border-l-2 border-purple-100 pl-3 space-y-2">
+                    <div className="mt-3 ml-4 border-l-2 border-purple-100 dark:border-purple-400/25 pl-3 space-y-2">
                       {comment.replies.map((reply) => (
-                        <div key={reply.id} className="p-2 bg-purple-50 rounded">
+                        <div key={reply.id} className="p-2 bg-purple-50 dark:bg-purple-500/10 rounded">
                           <div className="flex items-center gap-2 mb-1">
                             <Avatar className="w-6 h-6">
                               <AvatarImage src={reply.user_profile_image || undefined} />
@@ -198,11 +198,11 @@ export const ForumSection = ({ moduleId }: ForumSectionProps) => {
                                 {(reply.user_name || "U").charAt(0)}
                               </AvatarFallback>
                             </Avatar>
-                            <span className="font-medium text-sm text-gray-800">{reply.user_name || "Usuária"}</span>
+                            <span className="font-medium text-sm text-gray-800 dark:text-gray-100">{reply.user_name || "Usuária"}</span>
                             <span className="text-xs text-gray-400">• {formatTimeAgo(reply.created_at)}</span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <p className="text-gray-700 text-sm ml-8">{reply.content}</p>
+                            <p className="text-gray-700 dark:text-gray-200 text-sm ml-8">{reply.content}</p>
                             {currentUserId && currentUserId !== reply.user_id && (
                               <button
                                 onClick={() => handleReport(reply.id)}

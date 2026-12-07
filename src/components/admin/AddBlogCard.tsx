@@ -124,12 +124,12 @@ export const AddBlogCard = ({ onPostAdded }: AddBlogCardProps) => {
     <>
       <Card 
         onClick={() => setIsOpen(true)}
-        className="overflow-hidden hover:shadow-xl transition-all cursor-pointer border-2 border-dashed border-purple-300 bg-purple-50/50 flex flex-col items-center justify-center min-h-[280px]"
+        className="overflow-hidden hover:shadow-xl transition-all cursor-pointer border-2 border-dashed border-purple-300 dark:border-purple-400/25 bg-purple-50/50 dark:bg-purple-500/10 flex flex-col items-center justify-center min-h-[280px]"
       >
         <div className="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
           <Plus className="w-8 h-8 text-white" />
         </div>
-        <span className="text-purple-600 font-semibold text-lg">Novo Post</span>
+        <span className="text-purple-600 dark:text-purple-300 font-semibold text-lg">Novo Post</span>
         <span className="text-purple-400 text-sm mt-1">Clique para adicionar</span>
       </Card>
 

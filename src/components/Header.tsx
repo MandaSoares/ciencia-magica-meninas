@@ -53,7 +53,7 @@ export const Header = ({ userPoints, userLevel, userName = "Estudante", userProf
             className="grid h-9 w-9 place-items-center rounded-full bg-gray-100 transition-colors hover:bg-pink-100 dark:bg-white/5 dark:hover:bg-white/10"
             aria-label="Alternar tema"
           >
-            {theme === "light" ? <Moon className="h-4 w-4 text-gray-600" /> : <Sun className="h-4 w-4 text-yellow-400" />}
+            {theme === "light" ? <Moon className="h-4 w-4 text-gray-600 dark:text-gray-400" /> : <Sun className="h-4 w-4 text-yellow-400" />}
           </button>
 
           <Avatar className="h-9 w-9 ring-2 ring-pink-300 ring-offset-2 ring-offset-white dark:ring-pink-500/60 dark:ring-offset-[#170b1c]">

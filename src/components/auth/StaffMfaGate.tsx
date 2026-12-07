@@ -84,7 +84,7 @@ const Challenge = ({ factorId, onVerified, onLogout }: { factorId: string; onVer
   return (
     <AuthShell
       footer={
-        <button type="button" onClick={onLogout} className="w-full text-center text-sm font-semibold text-gray-500 hover:text-pink-600">
+        <button type="button" onClick={onLogout} className="w-full text-center text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-pink-600">
           Sair da conta
         </button>
       }
@@ -164,7 +164,7 @@ const Enroll = ({ onVerified, onLogout }: { onVerified: () => void; onLogout: ()
   return (
     <AuthShell
       footer={
-        <button type="button" onClick={onLogout} className="w-full text-center text-sm font-semibold text-gray-500 hover:text-pink-600">
+        <button type="button" onClick={onLogout} className="w-full text-center text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-pink-600">
           Sair da conta
         </button>
       }
@@ -185,9 +185,9 @@ const Enroll = ({ onVerified, onLogout }: { onVerified: () => void; onLogout: ()
           <strong>2.</strong> No aplicativo, toque em adicionar conta e escaneie este QR code:
           <div className="mt-3 flex justify-center">
             {factor ? (
-              <img src={factor.qr} alt="QR code para o aplicativo autenticador" className="h-44 w-44 rounded-2xl border-2 border-pink-100 bg-white p-2" />
+              <img src={factor.qr} alt="QR code para o aplicativo autenticador" className="h-44 w-44 rounded-2xl border-2 border-pink-100 dark:border-pink-400/25 bg-white dark:bg-white/[0.05] p-2" />
             ) : (
-              <div className="grid h-44 w-44 place-items-center rounded-2xl border-2 border-pink-100">
+              <div className="grid h-44 w-44 place-items-center rounded-2xl border-2 border-pink-100 dark:border-pink-400/25">
                 {error ? null : <Loader2 className="w-6 h-6 animate-spin text-pink-500" />}
               </div>
             )}
@@ -202,7 +202,7 @@ const Enroll = ({ onVerified, onLogout }: { onVerified: () => void; onLogout: ()
                 <button
                   type="button"
                   onClick={copySecret}
-                  className="shrink-0 rounded-lg border-2 border-pink-200 p-2 text-pink-600 hover:bg-white"
+                  className="shrink-0 rounded-lg border-2 border-pink-200 dark:border-pink-400/25 p-2 text-pink-600 dark:text-pink-300 hover:bg-white dark:hover:bg-white/10"
                   aria-label="Copiar chave"
                 >
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -244,7 +244,7 @@ export const StaffMfaGate = ({
       <AuthShell>
         <AuthTitle title="Algo deu errado" subtitle={state.message} />
         <Button onClick={onRetry} className={primaryButtonClass}>Tentar novamente</Button>
-        <button type="button" onClick={onLogout} className="mt-4 text-center text-sm font-semibold text-gray-500 hover:text-pink-600">
+        <button type="button" onClick={onLogout} className="mt-4 text-center text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-pink-600">
           Sair da conta
         </button>
       </AuthShell>

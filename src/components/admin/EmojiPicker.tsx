@@ -66,7 +66,7 @@ export const EmojiPicker = ({
             ) : (
               <span className="text-xl flex-shrink-0">{value || "📝"}</span>
             )}
-            <span className="text-gray-500 truncate text-sm">Clique para escolher</span>
+            <span className="text-gray-500 dark:text-gray-400 truncate text-sm">Clique para escolher</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-80 p-3" align="start">
@@ -119,13 +119,13 @@ export const EmojiPicker = ({
                 <div className="max-h-64 overflow-y-auto space-y-3">
                   {Object.entries(EMOJI_CATEGORIES).map(([category, emojis]) => (
                     <div key={category}>
-                      <p className="text-xs font-medium text-gray-500 mb-1">{category}</p>
+                      <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{category}</p>
                       <div className="grid grid-cols-10 gap-1">
                         {emojis.map((emoji) => (
                           <button
                             key={emoji}
                             onClick={() => handleEmojiSelect(emoji)}
-                            className="w-7 h-7 text-lg hover:bg-gray-100 rounded flex items-center justify-center transition-colors"
+                            className="w-7 h-7 text-lg hover:bg-gray-100 dark:hover:bg-white/[0.06] rounded flex items-center justify-center transition-colors"
                           >
                             {emoji}
                           </button>

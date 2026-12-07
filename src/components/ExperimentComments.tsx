@@ -80,12 +80,12 @@ export const ExperimentComments = ({ experimentId, experimentTitle }: Experiment
     <Card className="p-6 mt-6">
       <div className="flex items-center space-x-2 mb-6">
         <MessageCircle className="w-6 h-6 text-purple-500" />
-        <h3 className="text-xl font-semibold text-gray-800">
+        <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
           Compartilhe seu Experimento!
         </h3>
       </div>
 
-      <p className="text-gray-600 mb-4">
+      <p className="text-gray-600 dark:text-gray-400 mb-4">
         Conte como foi sua experiência com o experimento "{experimentTitle}"
       </p>
 
@@ -116,15 +116,15 @@ export const ExperimentComments = ({ experimentId, experimentTitle }: Experiment
 
       {/* Comments List */}
       <div className="space-y-4">
-        <h4 className="font-medium text-gray-700">
+        <h4 className="font-medium text-gray-700 dark:text-gray-200">
           {comments.length} comentários
         </h4>
         
         {comments.length === 0 ? (
-          <p className="text-center text-gray-500 py-4">Seja a primeira a comentar!</p>
+          <p className="text-center text-gray-500 dark:text-gray-400 py-4">Seja a primeira a comentar!</p>
         ) : (
           comments.map((comment) => (
-            <div key={comment.id} className="p-4 bg-gray-50 rounded-lg">
+            <div key={comment.id} className="p-4 bg-gray-50 dark:bg-white/[0.06] rounded-lg">
               <div className="flex items-start space-x-3">
                 <Avatar className="w-10 h-10">
                   <AvatarImage src={comment.user_profile_image || undefined} />
@@ -134,15 +134,15 @@ export const ExperimentComments = ({ experimentId, experimentTitle }: Experiment
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-1">
-                    <span className="font-medium text-gray-800">{comment.user_name || "Usuária"}</span>
-                    <span className="text-xs text-gray-500">{formatTimeAgo(comment.created_at)}</span>
+                    <span className="font-medium text-gray-800 dark:text-gray-100">{comment.user_name || "Usuária"}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">{formatTimeAgo(comment.created_at)}</span>
                   </div>
-                  <p className="text-gray-700 mb-2">{comment.content}</p>
+                  <p className="text-gray-700 dark:text-gray-200 mb-2">{comment.content}</p>
                   <div className="flex items-center gap-4">
                     <button
                       onClick={() => handleLike(comment.id)}
                       className={`flex items-center space-x-1 transition-colors ${
-                        comment.user_liked ? 'text-pink-500' : 'text-gray-500 hover:text-pink-500'
+                        comment.user_liked ? 'text-pink-500' : 'text-gray-500 dark:text-gray-400 hover:text-pink-500'
                       }`}
                     >
                       <Heart className={`w-4 h-4 ${comment.user_liked ? 'fill-pink-500' : ''}`} />
@@ -161,7 +161,7 @@ export const ExperimentComments = ({ experimentId, experimentTitle }: Experiment
                     {currentUserId === comment.user_id && (
                       <button
                         onClick={() => handleDelete(comment.id)}
-                        className="flex items-center space-x-1 text-gray-500 hover:text-red-500 transition-colors"
+                        className="flex items-center space-x-1 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                         <span className="text-sm">Excluir</span>

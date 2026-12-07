@@ -183,30 +183,30 @@ export const LearningPath = ({
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center animate-slide-up">
-        <h2 className="text-3xl font-extrabold text-gray-800 mb-1">
+        <h2 className="text-3xl font-extrabold text-gray-800 dark:text-gray-100 mb-1">
           Trilha de {areaName}
         </h2>
-        <p className="text-gray-500">
+        <p className="text-gray-500 dark:text-gray-400">
           Complete cada nível para desbloquear o próximo!
         </p>
       </div>
 
       {/* Progress bar */}
-      <Card className="p-4 bg-gradient-to-r from-purple-100 to-pink-100 border-purple-200 animate-slide-up stagger-1">
+      <Card className="p-4 bg-gradient-to-r from-purple-100 dark:from-purple-950/40 to-pink-100 dark:to-pink-950/40 border-purple-200 dark:border-purple-400/25 animate-slide-up stagger-1">
         <div className="flex items-center justify-between mb-2">
-          <span className="font-bold text-gray-700 text-sm">Progresso Geral</span>
-          <span className="text-sm font-bold text-purple-600">
+          <span className="font-bold text-gray-700 dark:text-gray-200 text-sm">Progresso Geral</span>
+          <span className="text-sm font-bold text-purple-600 dark:text-purple-300">
             {completedLevels.size}/{pathLevels.length}
           </span>
         </div>
         <Progress value={getOverallProgress()} className="h-3" />
-        <p className="text-xs text-gray-500 mt-2">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
           Complete a trilha para desbloquear os Modulos avancados!
         </p>
       </Card>
 
       {/* Trail Visual - Duolingo style */}
-      <div className="relative bg-gradient-to-b from-purple-50/80 via-pink-50/80 to-blue-50/80 rounded-3xl p-4 sm:p-8 border-2 border-purple-100">
+      <div className="relative bg-gradient-to-b from-purple-50/80 dark:from-purple-950/40 via-pink-50/80 dark:via-pink-950/40 to-blue-50/80 dark:to-blue-950/40 rounded-3xl p-4 sm:p-8 border-2 border-purple-100 dark:border-purple-400/25">
         <div className="max-w-lg mx-auto">
           {pathLevels.map((level, index) => {
             const IconComponent = iconMap[level.icon] || Star;
@@ -224,8 +224,8 @@ export const LearningPath = ({
                   <div className="flex justify-center -mt-1 mb-1">
                     <div className={`w-1 h-8 rounded-full ${
                       completed ? "bg-green-300" :
-                      unlocked ? "bg-purple-200" :
-                      "bg-gray-200"
+                      unlocked ? "bg-purple-200 dark:bg-purple-500/20" :
+                      "bg-gray-200 dark:bg-white/10"
                     }`} />
                   </div>
                 )}
@@ -250,10 +250,10 @@ export const LearningPath = ({
                         w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center
                         shadow-lg transition-all duration-300 border-4
                         ${completed
-                          ? "bg-gradient-to-br from-green-400 to-emerald-500 border-green-300 scale-100"
+                          ? "bg-gradient-to-br from-green-400 to-emerald-500 border-green-300 dark:border-green-400/25 scale-100"
                           : isNext
-                          ? "bg-gradient-to-br from-purple-500 to-pink-500 border-purple-300 hover:scale-110"
-                          : "bg-gray-200 border-gray-300"
+                          ? "bg-gradient-to-br from-purple-500 to-pink-500 border-purple-300 dark:border-purple-400/25 hover:scale-110"
+                          : "bg-gray-200 dark:bg-white/10 border-gray-300 dark:border-white/10"
                         }
                         ${isNext ? "ring-4 ring-purple-200 ring-offset-2" : ""}
                       `}
@@ -268,7 +268,7 @@ export const LearningPath = ({
 
                       {isNext && (
                         <div className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center shadow animate-bounce">
-                          <Play className="w-3 h-3 text-yellow-900 ml-0.5" />
+                          <Play className="w-3 h-3 text-yellow-900 dark:text-yellow-300 ml-0.5" />
                         </div>
                       )}
                     </div>
@@ -278,15 +278,15 @@ export const LearningPath = ({
                       unlocked ? "opacity-100" : "opacity-50"
                     }`}>
                       <p className={`text-xs sm:text-sm font-bold leading-tight ${
-                        completed ? "text-green-700" :
-                        unlocked ? "text-gray-800" :
+                        completed ? "text-green-700 dark:text-green-300" :
+                        unlocked ? "text-gray-800 dark:text-gray-100" :
                         "text-gray-400"
                       }`}>
                         {level.title}
                       </p>
                       <p className={`text-[10px] sm:text-xs mt-0.5 ${
                         completed ? "text-green-500" :
-                        unlocked ? "text-gray-500" :
+                        unlocked ? "text-gray-500 dark:text-gray-400" :
                         "text-gray-300"
                       }`}>
                         {level.difficulty} · {level.points} XP
@@ -331,7 +331,7 @@ export const LearningPath = ({
             <div className={`px-6 py-3 rounded-full flex items-center gap-2 shadow-lg transition-all ${
               isTrailComplete
                 ? "bg-gradient-to-r from-yellow-400 to-orange-400 text-white animate-pop-in"
-                : "bg-gray-200 text-gray-400"
+                : "bg-gray-200 dark:bg-white/10 text-gray-400"
             }`}>
               <Crown className="w-6 h-6" />
               <span className="font-extrabold">Mestra em {areaName}</span>
@@ -342,8 +342,8 @@ export const LearningPath = ({
       </div>
 
       {/* Tip */}
-      <Card className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
-        <p className="text-sm text-gray-700 text-center">
+      <Card className="p-4 bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-purple-50 dark:to-purple-950/40 border-blue-200 dark:border-blue-400/25">
+        <p className="text-sm text-gray-700 dark:text-gray-200 text-center">
           <span className="font-bold">Dica:</span> A Trilha e introdutoria e rapida! Complete para desbloquear os Modulos,
           que sao cursos mais completos com projetos finais e certificados.
         </p>

@@ -129,15 +129,15 @@ export const EditCareerInline = ({ career, onClose, onContentChange }: EditCaree
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 bg-white">
+      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 bg-white dark:bg-white/[0.05]">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">
-            <h3 className="text-xl font-bold text-gray-800">Editar Carreira</h3>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">Editar Carreira</h3>
             <div className="flex gap-2">
               {['info', 'women'].map((s, i) => (
                 <div key={s} className={`px-3 py-1 rounded-full text-sm font-medium transition-all ${
                   currentStep === s ? 'bg-purple-500 text-white' : 
-                  currentStep === 'women' && s === 'info' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-500'
+                  currentStep === 'women' && s === 'info' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400'
                 }`}>
                   {s === 'info' ? 'Informações' : 'Mulheres Inspiradoras'}
                 </div>
@@ -187,7 +187,7 @@ export const EditCareerInline = ({ career, onClose, onContentChange }: EditCaree
                 <Label>Mulheres ({women.length})</Label>
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {women.map((woman, index) => (
-                    <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${editingWomanIndex === index ? 'bg-purple-100 border-2 border-purple-300' : 'bg-gray-50'}`}>
+                    <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${editingWomanIndex === index ? 'bg-purple-100 dark:bg-purple-500/10 border-2 border-purple-300 dark:border-purple-400/25' : 'bg-gray-50 dark:bg-white/[0.06]'}`}>
                       {woman.image && woman.image.startsWith('http') ? (
                         <img src={woman.image} alt={woman.name} className="w-10 h-10 rounded-full object-cover" />
                       ) : (
@@ -196,8 +196,8 @@ export const EditCareerInline = ({ career, onClose, onContentChange }: EditCaree
                         </div>
                       )}
                       <div className="flex-1">
-                        <p className="font-medium text-gray-800">{woman.name}</p>
-                        <p className="text-xs text-gray-500 line-clamp-1">{woman.achievement}</p>
+                        <p className="font-medium text-gray-800 dark:text-gray-100">{woman.name}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">{woman.achievement}</p>
                       </div>
                       <Button variant="ghost" size="sm" onClick={() => loadWomanForEdit(woman, index)}>
                         <Edit2 className="w-4 h-4 text-blue-500" />
@@ -211,8 +211,8 @@ export const EditCareerInline = ({ career, onClose, onContentChange }: EditCaree
               </div>
             )}
 
-            <Card className="p-4 bg-purple-50 border-purple-200">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <Card className="p-4 bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-400/25">
+              <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">
                 {editingWomanIndex !== null ? 'Editar Mulher Inspiradora' : 'Adicionar Mulher Inspiradora'}
               </h4>
               

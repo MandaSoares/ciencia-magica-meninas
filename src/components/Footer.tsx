@@ -25,7 +25,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           </div>
           
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-500">Siga-nos:</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Siga-nos:</span>
             <a
               href="https://instagram.com/conscientistas"
               target="_blank"
@@ -37,7 +37,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           </div>
         </div>
         
-        <div className="text-center mt-4 pt-4 border-t border-gray-100">
+        <div className="text-center mt-4 pt-4 border-t border-gray-100 dark:border-white/10">
           <p className="text-xs text-gray-400">
             © {new Date().getFullYear()} Conscientistas. Inspirando meninas a descobrir o mundo STEM.
             {" · "}<a href="/privacidade" className="hover:text-purple-600">Privacidade</a>

@@ -35,11 +35,11 @@ interface LessonContentProps {
 }
 
 const stepColors: Record<string, { bg: string; text: string; icon: string }> = {
-  video: { bg: "bg-red-500", text: "text-red-600", icon: "bg-red-100" },
-  reading: { bg: "bg-blue-500", text: "text-blue-600", icon: "bg-blue-100" },
-  practice: { bg: "bg-emerald-500", text: "text-emerald-600", icon: "bg-emerald-100" },
-  quiz: { bg: "bg-purple-500", text: "text-purple-600", icon: "bg-purple-100" },
-  inspiration: { bg: "bg-amber-500", text: "text-amber-600", icon: "bg-amber-100" },
+  video: { bg: "bg-red-500", text: "text-red-600 dark:text-red-300", icon: "bg-red-100 dark:bg-red-500/10" },
+  reading: { bg: "bg-blue-500", text: "text-blue-600 dark:text-blue-300", icon: "bg-blue-100 dark:bg-blue-500/10" },
+  practice: { bg: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-300", icon: "bg-emerald-100 dark:bg-emerald-500/10" },
+  quiz: { bg: "bg-purple-500", text: "text-purple-600 dark:text-purple-300", icon: "bg-purple-100 dark:bg-purple-500/10" },
+  inspiration: { bg: "bg-amber-500", text: "text-amber-600 dark:text-amber-300", icon: "bg-amber-100 dark:bg-amber-500/10" },
 };
 
 const stepLabels: Record<string, string> = {
@@ -148,7 +148,7 @@ export const LessonContent = ({
   const quizData = step.type === "quiz" ? parseQuizOptions(step.content) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 p-4 sm:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40 p-4 sm:p-6">
       {/* Encouragement overlay */}
       {showEncouragement && (
         <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
@@ -166,7 +166,7 @@ export const LessonContent = ({
             <X className="w-5 h-5" />
           </Button>
           <Progress value={progress} className="h-3 flex-1" />
-          <span className="text-sm font-bold text-gray-500 min-w-[40px] text-right">
+          <span className="text-sm font-bold text-gray-500 dark:text-gray-400 min-w-[40px] text-right">
             {currentStep + 1}/{lessonSteps.length}
           </span>
         </div>
@@ -183,7 +183,7 @@ export const LessonContent = ({
                     ? "bg-green-400 w-8"
                     : index === currentStep
                     ? `${sColors.bg} w-8`
-                    : "bg-gray-200 w-4"
+                    : "bg-gray-200 dark:bg-white/10 w-4"
                 }`}
               />
             );
@@ -199,7 +199,7 @@ export const LessonContent = ({
             <span className={`text-xs font-bold uppercase tracking-wider ${colors.text}`}>
               {stepLabels[step.type]}
             </span>
-            <h2 className="text-xl font-bold text-gray-800">{step.title}</h2>
+            <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{step.title}</h2>
           </div>
         </div>
 
@@ -227,13 +227,13 @@ export const LessonContent = ({
             <div className="prose max-w-none">
               <div className={`${
                 step.type === "inspiration"
-                  ? "bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200"
-                  : "bg-gray-50 border border-gray-100"
+                  ? "bg-gradient-to-br from-amber-50 dark:from-amber-950/40 to-yellow-50 dark:to-yellow-950/40 border border-amber-200 dark:border-amber-400/25"
+                  : "bg-gray-50 dark:bg-white/[0.06] border border-gray-100 dark:border-white/10"
               } p-5 sm:p-6 rounded-2xl`}>
                 {step.type === "inspiration" && (
                   <div className="flex items-center gap-2 mb-3">
                     <Heart className="w-5 h-5 text-pink-500" />
-                    <span className="text-sm font-bold text-pink-600">História inspiradora</span>
+                    <span className="text-sm font-bold text-pink-600 dark:text-pink-300">História inspiradora</span>
                   </div>
                 )}
                 <RichText text={step.content} />
@@ -244,10 +244,10 @@ export const LessonContent = ({
           {/* Quiz */}
           {step.type === "quiz" && quizData && (
             <>
-              <div className="bg-purple-50 border border-purple-200 p-5 sm:p-6 rounded-2xl mb-6">
+              <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-400/25 p-5 sm:p-6 rounded-2xl mb-6">
                 <div className="flex items-start gap-3">
                   <Lightbulb className="w-6 h-6 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <p className="text-gray-800 whitespace-pre-line font-medium text-lg">
+                  <p className="text-gray-800 dark:text-gray-100 whitespace-pre-line font-medium text-lg">
                     {quizData.question}
                   </p>
                 </div>
@@ -266,10 +266,10 @@ export const LessonContent = ({
                       disabled={answerSubmitted && isCorrect === true}
                       className={`w-full p-4 text-left rounded-2xl border-2 transition-all duration-300 ${
                         showCorrectResult
-                          ? "bg-green-50 border-green-400 shadow-lg shadow-green-100 scale-[1.02]"
+                          ? "bg-green-50 dark:bg-green-500/10 border-green-400 shadow-lg shadow-green-100 scale-[1.02]"
                           : showIncorrect
-                          ? "bg-red-50 border-red-400 animate-wiggle"
-                          : "border-gray-200 bg-white hover:border-purple-300 hover:bg-purple-50 hover:shadow-md"
+                          ? "bg-red-50 dark:bg-red-500/10 border-red-400 animate-wiggle"
+                          : "border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] hover:border-purple-300 hover:bg-purple-50 dark:hover:bg-purple-500/10 hover:shadow-md"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -278,7 +278,7 @@ export const LessonContent = ({
                             ? "bg-green-500 text-white"
                             : showIncorrect
                             ? "bg-red-500 text-white"
-                            : "bg-gray-100 text-gray-600"
+                            : "bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400"
                         }`}>
                           {showCorrectResult ? (
                             <CheckCircle className="w-5 h-5" />
@@ -289,25 +289,25 @@ export const LessonContent = ({
                           )}
                         </div>
                         <span className={`font-medium ${
-                          showCorrectResult ? "text-green-800" :
-                          showIncorrect ? "text-red-800" :
-                          "text-gray-700"
+                          showCorrectResult ? "text-green-800 dark:text-green-300" :
+                          showIncorrect ? "text-red-800 dark:text-red-300" :
+                          "text-gray-700 dark:text-gray-200"
                         }`}>
                           {option.text}
                         </span>
                       </div>
 
                       {showCorrectResult && (
-                        <div className="mt-3 p-3 bg-green-100 rounded-xl ml-13">
-                          <p className="text-green-700 text-sm font-bold flex items-center gap-2">
+                        <div className="mt-3 p-3 bg-green-100 dark:bg-green-500/10 rounded-xl ml-13">
+                          <p className="text-green-700 dark:text-green-300 text-sm font-bold flex items-center gap-2">
                             <Sparkles className="w-4 h-4" />
                             {step.explanation || "Perfeito! Você acertou!"}
                           </p>
                         </div>
                       )}
                       {showIncorrect && (
-                        <div className="mt-3 p-3 bg-red-100 rounded-xl ml-13">
-                          <p className="text-red-700 text-sm font-bold">
+                        <div className="mt-3 p-3 bg-red-100 dark:bg-red-500/10 rounded-xl ml-13">
+                          <p className="text-red-700 dark:text-red-300 text-sm font-bold">
                             Quase lá! Tente novamente.
                           </p>
                         </div>

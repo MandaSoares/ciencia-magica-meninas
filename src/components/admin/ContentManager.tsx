@@ -421,7 +421,7 @@ export const DeleteContentButton = ({ type, id, onDelete, isAdmin, isModerator }
       size="icon"
       onClick={handleDelete}
       disabled={isDeleting}
-      className="text-red-500 hover:text-red-700 hover:bg-red-50"
+      className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10"
     >
       {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
     </Button>

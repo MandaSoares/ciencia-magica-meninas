@@ -128,7 +128,7 @@ const ItemGrid = ({
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-pink-200 bg-white/50 dark:border-white/10 dark:bg-white/[0.02] py-12 text-center text-gray-500">
+        <div className="rounded-3xl border-2 border-dashed border-pink-200 bg-white/50 dark:border-white/10 dark:bg-white/[0.02] py-12 text-center text-gray-500 dark:text-gray-400">
           {search ? "Nada encontrado com essa busca." : emptyText}
         </div>
       ) : (
@@ -176,7 +176,7 @@ const ItemGrid = ({
                     </Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40" title="Apagar" aria-label={`Apagar ${item.title}`}>
+                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40" title="Apagar" aria-label={`Apagar ${item.title}`}>
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </AlertDialogTrigger>
@@ -348,7 +348,7 @@ export const CarreirasSection = ({ area }: { area: AreaKey }) => {
                 src={w.image}
                 alt=""
                 title={w.name}
-                className="w-7 h-7 rounded-full object-cover ring-2 ring-white dark:ring-gray-800 bg-gray-100"
+                className="w-7 h-7 rounded-full object-cover ring-2 ring-white dark:ring-gray-800 bg-gray-100 dark:bg-white/[0.06]"
                 loading="lazy"
                 onError={(ev) => ((ev.target as HTMLImageElement).style.visibility = "hidden")}
               />
@@ -360,7 +360,7 @@ export const CarreirasSection = ({ area }: { area: AreaKey }) => {
           </span>
         </div>
       ) : (
-        <p className="mt-3 text-xs text-amber-600">Sem mulheres inspiradoras. Edite para adicionar.</p>
+        <p className="mt-3 text-xs text-amber-600 dark:text-amber-300">Sem mulheres inspiradoras. Edite para adicionar.</p>
       ),
   }));
 
@@ -438,7 +438,7 @@ export const BlogSection = () => {
       />
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-white/[0.05] shadow-2xl">
         <EditBlogPostInline
           post={{
             id: editing.id,

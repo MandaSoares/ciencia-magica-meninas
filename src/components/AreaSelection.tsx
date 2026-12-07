@@ -11,50 +11,50 @@ interface AreaSelectionProps {
 const areaConfig: Record<string, { icon: React.ElementType; iconBgColor: string; gradient: string; description: string }> = {
   "science": { 
     icon: Microscope, 
-    iconBgColor: "bg-blue-100", 
+    iconBgColor: "bg-blue-100 dark:bg-blue-500/10", 
     gradient: "from-blue-400 to-cyan-500",
     description: "Descubra os segredos do universo"
   },
   "technology": { 
     icon: Cpu, 
-    iconBgColor: "bg-green-100", 
+    iconBgColor: "bg-green-100 dark:bg-green-500/10", 
     gradient: "from-green-400 to-emerald-500",
     description: "Explore o mundo digital"
   },
   "engineering": { 
     icon: Wrench, 
-    iconBgColor: "bg-orange-100", 
+    iconBgColor: "bg-orange-100 dark:bg-orange-500/10", 
     gradient: "from-orange-400 to-amber-500",
     description: "Construa o futuro"
   },
   "math": { 
     icon: Calculator, 
-    iconBgColor: "bg-pink-100", 
+    iconBgColor: "bg-pink-100 dark:bg-pink-500/10", 
     gradient: "from-pink-400 to-rose-500",
     description: "Desvende os números"
   },
   // Fallback for legacy keys
   "Ciência": { 
     icon: Microscope, 
-    iconBgColor: "bg-blue-100", 
+    iconBgColor: "bg-blue-100 dark:bg-blue-500/10", 
     gradient: "from-blue-400 to-cyan-500",
     description: "Descubra os segredos do universo"
   },
   "Tecnologia": { 
     icon: Cpu, 
-    iconBgColor: "bg-green-100", 
+    iconBgColor: "bg-green-100 dark:bg-green-500/10", 
     gradient: "from-green-400 to-emerald-500",
     description: "Explore o mundo digital"
   },
   "Engenharia": { 
     icon: Wrench, 
-    iconBgColor: "bg-orange-100", 
+    iconBgColor: "bg-orange-100 dark:bg-orange-500/10", 
     gradient: "from-orange-400 to-amber-500",
     description: "Construa o futuro"
   },
   "Matemática": { 
     icon: Calculator, 
-    iconBgColor: "bg-pink-100", 
+    iconBgColor: "bg-pink-100 dark:bg-pink-500/10", 
     gradient: "from-pink-400 to-rose-500",
     description: "Desvende os números"
   },
@@ -100,7 +100,7 @@ export const AreaSelection = ({ interests, onSelectArea, onBack }: AreaSelection
               >
                 <div className="flex flex-col items-center text-center">
                   <div className={`w-20 h-20 ${config.iconBgColor} rounded-2xl flex items-center justify-center mb-4 shadow-lg`}>
-                    <Icon className="w-10 h-10 text-gray-700" />
+                    <Icon className="w-10 h-10 text-gray-700 dark:text-gray-200" />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">{displayName}</h2>
                   <p className="text-gray-600 dark:text-gray-300 mb-4">{config.description}</p>

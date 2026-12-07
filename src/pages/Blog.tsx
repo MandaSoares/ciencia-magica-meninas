@@ -87,6 +87,9 @@ Matemática afro-americana cujos cálculos foram essenciais para as missões esp
   },
 ];
 
+/** Capas pastel (bg-*-50/100/200) ficam suaves no modo noturno; cores fortes ficam como estão. */
+const coverColor = (c: string) => (/-(50|100|200)$/.test(c) ? `${c} dark:bg-white/10` : c);
+
 export const Blog = ({ onBack }: BlogProps) => {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
@@ -115,7 +118,7 @@ export const Blog = ({ onBack }: BlogProps) => {
         date: new Date(post.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
         readTime: post.read_time || '5 min',
         image: post.emoji || '📝',
-        color: post.color_class || 'bg-purple-500',
+        color: coverColor(post.color_class || 'bg-purple-500'),
         isFromDb: true,
       }));
 
@@ -154,7 +157,7 @@ export const Blog = ({ onBack }: BlogProps) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40 flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
       </div>
     );
@@ -162,7 +165,7 @@ export const Blog = ({ onBack }: BlogProps) => {
 
   if (selectedPost) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40">
         <div className="max-w-3xl mx-auto p-6">
           <Button 
             variant="ghost" 
@@ -182,11 +185,11 @@ export const Blog = ({ onBack }: BlogProps) => {
                 {selectedPost.category}
               </Badge>
               
-              <h1 className="mb-4 text-2xl font-bold text-gray-800 sm:text-3xl">
+              <h1 className="mb-4 text-2xl font-bold text-gray-800 dark:text-gray-100 sm:text-3xl">
                 {selectedPost.title}
               </h1>
               
-              <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-6 text-sm text-gray-500">
+              <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-6 text-sm text-gray-500 dark:text-gray-400">
                 <div className="flex items-center gap-1">
                   <User className="w-4 h-4" />
                   {selectedPost.author}
@@ -212,7 +215,7 @@ export const Blog = ({ onBack }: BlogProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40">
       <div className="max-w-5xl mx-auto p-6">
         <Button 
           variant="ghost" 
@@ -224,10 +227,10 @@ export const Blog = ({ onBack }: BlogProps) => {
         </Button>
 
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          <h1 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Blog Conscientistas
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Artigos, dicas e histórias inspiradoras sobre o mundo STEM.
           </p>
         </div>
@@ -262,15 +265,15 @@ export const Blog = ({ onBack }: BlogProps) => {
                   </Badge>
                 </div>
                 
-                <h2 className="text-lg font-bold text-gray-800 mb-2 group-hover:text-purple-600 transition-colors">
+                <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2 group-hover:text-purple-600 transition-colors">
                   {post.title}
                 </h2>
                 
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
                   {post.excerpt}
                 </p>
                 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-3 text-xs text-gray-500">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 dark:border-white/10 pt-3 text-xs text-gray-500 dark:text-gray-400">
                   <div className="flex min-w-0 items-center gap-1">
                     <User className="h-3 w-3 flex-none" />
                     <span className="truncate">{post.author}</span>
