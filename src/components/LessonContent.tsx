@@ -2,6 +2,8 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { RichText } from "@/components/RichText";
 import { useState, useRef, useEffect } from "react";
 import { toSafeYoutubeEmbed } from "@/lib/utils";
+import { evaluateChallenge, pickHint, type ChallengeSpec } from "@/lib/challenge";
+import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -17,15 +19,18 @@ import {
   Sparkles,
   Lightbulb,
   Heart,
+  Trophy,
+  Send,
 } from "lucide-react";
 
 interface LessonStep {
-  type: "video" | "reading" | "practice" | "quiz" | "inspiration";
+  type: "video" | "reading" | "practice" | "quiz" | "inspiration" | "challenge";
   title: string;
   content: string;
   videoUrl?: string;
   correctAnswer?: string;
   explanation?: string;
+  challenge?: ChallengeSpec;
 }
 
 interface LessonContentProps {
@@ -41,6 +46,7 @@ const stepColors: Record<string, { bg: string; text: string; icon: string }> = {
   practice: { bg: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-300", icon: "bg-emerald-100 dark:bg-emerald-500/10" },
   quiz: { bg: "bg-purple-500", text: "text-purple-600 dark:text-purple-300", icon: "bg-purple-100 dark:bg-purple-500/10" },
   inspiration: { bg: "bg-amber-500", text: "text-amber-600 dark:text-amber-300", icon: "bg-amber-100 dark:bg-amber-500/10" },
+  challenge: { bg: "bg-orange-500", text: "text-orange-600 dark:text-orange-300", icon: "bg-orange-100 dark:bg-orange-500/10" },
 };
 
 const stepLabels: Record<string, string> = {
@@ -49,6 +55,7 @@ const stepLabels: Record<string, string> = {
   practice: "Prática",
   quiz: "Quiz",
   inspiration: "Inspiração",
+  challenge: "Desafio final",
 };
 
 export const LessonContent = ({
@@ -63,6 +70,20 @@ export const LessonContent = ({
   const [answerSubmitted, setAnswerSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showEncouragement, setShowEncouragement] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { cardRef.current?.scrollTo({ top: 0 }); }, [currentStep]);
+  const [challengeText, setChallengeText] = useState("");
+  const [challengeAttempts, setChallengeAttempts] = useState(0);
+  const [challengeStatus, setChallengeStatus] = useState<"idle" | "hint" | "passed" | "revealed">("idle");
+  const [challengeHint, setChallengeHint] = useState("");
+  const [challengeProgress, setChallengeProgress] = useState<{ matched: number; total: number } | null>(null);
+  const resetChallenge = () => {
+    setChallengeText("");
+    setChallengeAttempts(0);
+    setChallengeStatus("idle");
+    setChallengeHint("");
+    setChallengeProgress(null);
+  };
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearRetryTimer = () => {
     if (retryTimer.current) { clearTimeout(retryTimer.current); retryTimer.current = null; }
@@ -116,8 +137,29 @@ export const LessonContent = ({
     }
   };
 
+  const challengeDone = challengeStatus === "passed" || challengeStatus === "revealed";
+
+  const submitChallenge = () => {
+    const spec = lessonSteps[currentStep].challenge;
+    if (!spec || !challengeText.trim()) return;
+    const result = evaluateChallenge(challengeText, spec);
+    const attempt = challengeAttempts + 1;
+    setChallengeAttempts(attempt);
+    setChallengeProgress({ matched: result.matched, total: result.total });
+    if (result.passed) {
+      setChallengeStatus("passed");
+      setChallengeHint("");
+      setShowEncouragement(true);
+      setTimeout(() => setShowEncouragement(false), 2000);
+    } else {
+      setChallengeStatus("hint");
+      setChallengeHint(pickHint(result, attempt));
+    }
+  };
+
   const handleNextStep = () => {
     if (!isCorrect && lessonSteps[currentStep].type === "quiz") return;
+    if (lessonSteps[currentStep].type === "challenge" && !challengeDone) return;
 
     clearRetryTimer();
     setCompletedSteps((prev) => new Set([...prev, currentStep]));
@@ -127,6 +169,7 @@ export const LessonContent = ({
       setQuizAnswer(null);
       setAnswerSubmitted(false);
       setIsCorrect(null);
+      resetChallenge();
     } else {
       onComplete();
     }
@@ -139,6 +182,7 @@ export const LessonContent = ({
       setQuizAnswer(null);
       setAnswerSubmitted(false);
       setIsCorrect(null);
+      resetChallenge();
     }
   };
 
@@ -152,6 +196,7 @@ export const LessonContent = ({
       case "practice": return PenTool;
       case "quiz": return Lightbulb;
       case "inspiration": return Heart;
+      case "challenge": return Trophy;
       default: return BookOpen;
     }
   };
@@ -160,7 +205,7 @@ export const LessonContent = ({
   const quizData = step.type === "quiz" ? parseQuizOptions(step.content) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40 p-4 sm:p-6">
+    <div className="bg-gradient-to-br from-purple-50 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-blue-50 dark:to-blue-950/40 p-3 sm:p-5 h-[calc(100dvh-9.5rem)] sm:h-[calc(100dvh-6rem)] min-h-[28rem]">
       {/* Encouragement overlay */}
       {showEncouragement && (
         <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
@@ -171,9 +216,9 @@ export const LessonContent = ({
         </div>
       )}
 
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto flex h-full flex-col">
         {/* Top bar */}
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-3 mb-2">
           <Button variant="ghost" size="sm" onClick={onBack} className="rounded-xl">
             <X className="w-5 h-5" />
           </Button>
@@ -184,7 +229,7 @@ export const LessonContent = ({
         </div>
 
         {/* Step indicators (mobile-friendly) */}
-        <div className="flex justify-center mb-6 gap-1.5">
+        <div className="hidden sm:flex justify-center mb-3 gap-1.5">
           {lessonSteps.map((s, index) => {
             const sColors = stepColors[s.type] || stepColors.reading;
             return (
@@ -203,7 +248,7 @@ export const LessonContent = ({
         </div>
 
         {/* Step type label */}
-        <div className="flex items-center gap-3 mb-4 animate-slide-up">
+        <div className="flex items-center gap-3 mb-2 animate-slide-up">
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${colors.bg}`}>
             <StepIcon className="w-5 h-5 text-white" />
           </div>
@@ -211,16 +256,16 @@ export const LessonContent = ({
             <span className={`text-xs font-bold uppercase tracking-wider ${colors.text}`}>
               {stepLabels[step.type]}
             </span>
-            <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{step.title}</h2>
+            <h2 className="text-lg sm:text-xl font-bold leading-tight text-gray-800 dark:text-gray-100">{step.title}</h2>
           </div>
         </div>
 
         {/* Content card */}
-        <Card className="p-5 sm:p-8 mb-6 animate-slide-up stagger-1">
+        <Card ref={cardRef} className="p-4 sm:p-6 mb-3 min-h-0 flex-1 overflow-y-auto animate-slide-up stagger-1">
           {/* Video content */}
           {step.type === "video" && toSafeYoutubeEmbed(step.videoUrl) && (
-            <div className="mb-6">
-              <div className="aspect-video bg-gray-900 rounded-2xl overflow-hidden shadow-lg">
+            <div className="mb-3">
+              <div className="aspect-video bg-gray-900 rounded-2xl overflow-hidden shadow-lg mx-auto max-h-[42dvh]">
                 <iframe
                   src={toSafeYoutubeEmbed(step.videoUrl) ?? undefined}
                 title={step.title}
@@ -231,6 +276,14 @@ export const LessonContent = ({
                   allowFullScreen
                 />
               </div>
+              <a
+                href={toSafeYoutubeEmbed(step.videoUrl)?.replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=").replace("?rel=0", "")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm text-gray-500 underline dark:text-gray-400"
+              >
+                O vídeo não carregou? Abrir no YouTube
+              </a>
             </div>
           )}
 
@@ -241,14 +294,83 @@ export const LessonContent = ({
                 step.type === "inspiration"
                   ? "bg-gradient-to-br from-amber-50 dark:from-amber-950/40 to-yellow-50 dark:to-yellow-950/40 border border-amber-200 dark:border-amber-400/25"
                   : "bg-gray-50 dark:bg-white/[0.06] border border-gray-100 dark:border-white/10"
-              } p-5 sm:p-6 rounded-2xl`}>
+              } p-3 sm:p-4 rounded-2xl`}>
                 {step.type === "inspiration" && (
                   <div className="flex items-center gap-2 mb-3">
                     <Heart className="w-5 h-5 text-pink-500" />
                     <span className="text-sm font-bold text-pink-600 dark:text-pink-300">História inspiradora</span>
                   </div>
                 )}
-                <RichText text={step.content} />
+                <RichText text={step.content} className="space-y-2 text-sm leading-snug sm:text-[15px] sm:leading-relaxed" />
+              </div>
+            </div>
+          )}
+
+          {/* Desafio final: resposta digitada, com dicas a cada tentativa */}
+          {step.type === "challenge" && step.challenge && (
+            <div className="mt-3 space-y-3">
+              <label htmlFor="challenge-answer" className="block text-sm font-bold text-gray-700 dark:text-gray-200">
+                Sua resposta
+              </label>
+              <Textarea
+                id="challenge-answer"
+                value={challengeText}
+                onChange={(e) => setChallengeText(e.target.value)}
+                disabled={challengeStatus === "passed"}
+                rows={3}
+                placeholder="Escreva aqui a sua resposta..."
+                className="rounded-2xl text-base"
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  onClick={submitChallenge}
+                  disabled={!challengeText.trim() || challengeStatus === "passed"}
+                  className="rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 px-6 py-5 text-base font-bold text-white"
+                >
+                  <Send className="mr-2 h-4 w-4" />
+                  Enviar desafio
+                </Button>
+                {challengeAttempts >= 3 && !challengeDone && (
+                  <Button
+                    variant="outline"
+                    onClick={() => setChallengeStatus("revealed")}
+                    className="rounded-xl"
+                  >
+                    Ver exemplo e continuar
+                  </Button>
+                )}
+              </div>
+
+              <div aria-live="polite" className="min-h-[3.5rem]">
+                {challengeStatus === "hint" && (
+                  <div className="animate-fade-in rounded-2xl bg-amber-100 p-4 dark:bg-amber-500/10">
+                    <p className="text-sm font-bold text-amber-800 dark:text-amber-300">
+                      Quase lá! {challengeProgress && challengeProgress.matched > 0 ? `Você já acertou ${challengeProgress.matched} de ${challengeProgress.total} partes. ` : ""}Dica:
+                    </p>
+                    <p className="mt-1 text-sm text-amber-800 dark:text-amber-300">{challengeHint}</p>
+                  </div>
+                )}
+                {challengeStatus === "passed" && (
+                  <div className="animate-fade-in rounded-2xl bg-green-100 p-4 dark:bg-green-500/10">
+                    <p className="flex items-center gap-2 text-sm font-bold text-green-700 dark:text-green-300">
+                      <Sparkles className="h-4 w-4 flex-shrink-0" />
+                      Desafio concluído! Mandou muito bem.
+                    </p>
+                    <p className="mt-2 text-sm text-green-800 dark:text-green-300">
+                      <span className="font-bold">Exemplo de resposta:</span> {step.challenge.example}
+                    </p>
+                  </div>
+                )}
+                {challengeStatus === "revealed" && (
+                  <div className="animate-fade-in rounded-2xl bg-blue-100 p-4 dark:bg-blue-500/10">
+                    <p className="text-sm text-blue-800 dark:text-blue-300">
+                      <span className="font-bold">Exemplo de resposta:</span> {step.challenge.example}
+                    </p>
+                    <p className="mt-1 text-sm text-blue-800 dark:text-blue-300">
+                      Releia a explicação, compare com a sua resposta e siga em frente. Você pode voltar e tentar de novo quando quiser.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -256,16 +378,16 @@ export const LessonContent = ({
           {/* Quiz */}
           {step.type === "quiz" && quizData && (
             <>
-              <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-400/25 p-5 sm:p-6 rounded-2xl mb-6">
+              <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-400/25 p-3 sm:p-4 rounded-2xl mb-3">
                 <div className="flex items-start gap-3">
                   <Lightbulb className="w-6 h-6 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <p className="text-gray-800 dark:text-gray-100 whitespace-pre-line font-medium text-lg">
+                  <p className="text-gray-800 dark:text-gray-100 whitespace-pre-line font-medium text-base sm:text-lg leading-snug">
                     {quizData.question}
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {quizData.options.map((option) => {
                   const isSelected = quizAnswer === option.letter;
                   const showCorrectResult = answerSubmitted && isCorrect && isSelected;
@@ -276,7 +398,7 @@ export const LessonContent = ({
                       key={option.letter}
                       onClick={() => handleSelectAnswer(option.letter)}
                       disabled={answerSubmitted && isCorrect === true}
-                      className={`w-full p-4 text-left rounded-2xl border-2 transition-all duration-300 ${
+                      className={`w-full p-2.5 sm:p-3 text-left rounded-2xl border-2 transition-all duration-300 ${
                         showCorrectResult
                           ? "bg-green-50 dark:bg-green-500/10 border-green-400 shadow-lg shadow-green-100 scale-[1.02]"
                           : showIncorrect
@@ -285,7 +407,7 @@ export const LessonContent = ({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0 ${
+                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0 ${
                           showCorrectResult
                             ? "bg-green-500 text-white"
                             : showIncorrect
@@ -313,7 +435,7 @@ export const LessonContent = ({
                 })}
               </div>
 
-              <div aria-live="polite" className="mt-4 min-h-[3.5rem]">
+              <div aria-live="polite" className="mt-2 min-h-[3rem]">
                 {answerSubmitted && isCorrect && (
                   <div className="p-4 bg-green-100 dark:bg-green-500/10 rounded-2xl animate-fade-in">
                     <p className="text-green-700 dark:text-green-300 text-sm font-bold flex items-center gap-2">
@@ -349,7 +471,8 @@ export const LessonContent = ({
             className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-xl px-6 py-5 text-base font-bold shadow-lg shadow-purple-200"
             disabled={
               (step.type === "quiz" && !answerSubmitted) ||
-              (step.type === "quiz" && !isCorrect)
+              (step.type === "quiz" && !isCorrect) ||
+              (step.type === "challenge" && !challengeDone)
             }
           >
             {currentStep < lessonSteps.length - 1 ? (
@@ -360,7 +483,7 @@ export const LessonContent = ({
             ) : (
               <>
                 <Award className="w-5 h-5 mr-2" />
-                Concluir Lição
+                Encerrar trilha
               </>
             )}
           </Button>

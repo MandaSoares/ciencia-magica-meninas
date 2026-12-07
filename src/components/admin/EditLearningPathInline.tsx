@@ -23,7 +23,11 @@ const lessonTypes = [
   { value: 'practice', label: 'Prática', icon: PenTool, color: 'bg-green-500' },
   { value: 'quiz', label: 'Quiz', icon: CheckCircle, color: 'bg-purple-500' },
   { value: 'inspiration', label: 'Inspiração', icon: Award, color: 'bg-yellow-500' },
+  { value: 'challenge', label: 'Desafio final', icon: Award, color: 'bg-orange-500' },
 ];
+
+// O desafio final tem regras de correção próprias: aparece na lista, mas não é criado aqui.
+const creatableLessonTypes = lessonTypes.filter((t) => t.value !== 'challenge');
 
 const DURATION_OPTIONS = [
   "5 min", "10 min", "15 min", "20 min", "25 min", "30 min", "45 min", "1 hora"
@@ -127,7 +131,9 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
       ? optionsToContent(quizQuestion, quizOptions)
       : lessonContent;
     
+    const previous = editingLessonIndex !== null ? lessons[editingLessonIndex] : undefined;
     const newLesson: LessonStep = {
+      ...(previous ?? {}),
       type: lessonType,
       title: lessonTitle,
       content,
@@ -279,7 +285,7 @@ export const EditLearningPathInline = ({ level, onClose, onContentChange }: Edit
               </h4>
               
               <div className="grid grid-cols-5 gap-2 mb-4">
-                {lessonTypes.map((type) => {
+                {creatableLessonTypes.map((type) => {
                   const Icon = type.icon;
                   return (
                     <button
