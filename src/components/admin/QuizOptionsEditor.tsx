@@ -140,12 +140,12 @@ export const QuizOptionsEditor = ({
       )}
 
       {correctAnswer && (
-        <p className="text-sm text-green-600">
+        <p className="text-sm text-green-600 dark:text-green-300">
           ✓ Resposta correta: {correctAnswer}
         </p>
       )}
       {!correctAnswer && options.length > 0 && (
-        <p className="text-sm text-amber-600">
+        <p className="text-sm text-amber-600 dark:text-amber-300">
           Clique na letra para marcar a resposta correta
         </p>
       )}

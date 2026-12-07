@@ -263,30 +263,30 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
           Anterior
         </Button>
 
-        <Card className="p-6 bg-white border border-gray-200">
+        <Card className="p-6 bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10">
           <div className="flex items-center gap-3 mb-4">
             <Award className="w-10 h-10 text-purple-500" />
             <div>
-              <h2 className="text-2xl font-bold text-gray-800">Desafio Final</h2>
-              <p className="text-gray-600">{activeModule.title}</p>
+              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Desafio Final</h2>
+              <p className="text-gray-600 dark:text-gray-400">{activeModule.title}</p>
             </div>
           </div>
         </Card>
 
-        <Card className="p-6 bg-white border border-gray-200">
-          <h3 className="text-xl font-bold mb-2 text-gray-800">{activeModule.finalProject.title}</h3>
-          <p className="text-gray-600 mb-6">{activeModule.finalProject.description}</p>
+        <Card className="p-6 bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10">
+          <h3 className="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100">{activeModule.finalProject.title}</h3>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">{activeModule.finalProject.description}</p>
 
-          <p className="text-gray-500 mb-4">
+          <p className="text-gray-500 dark:text-gray-400 mb-4">
             Para entender melhor como elaborar uma solução para esse desafio, clique na <em>Opinião da Pessoa Instrutora</em>.
           </p>
 
           {showInstructorOpinion && (
-            <div className="mb-6 p-4 bg-gray-100 rounded-lg border border-gray-200">
-              <h4 className="text-lg font-bold mb-3 text-gray-800">Opinião do instrutor</h4>
+            <div className="mb-6 p-4 bg-gray-100 dark:bg-white/[0.06] rounded-lg border border-gray-200 dark:border-white/10">
+              <h4 className="text-lg font-bold mb-3 text-gray-800 dark:text-gray-100">Opinião do instrutor</h4>
               <div className="space-y-4">
                 {activeModule.finalProject.steps.map((step, index) => (
-                  <p key={index} className="text-gray-700">{step}</p>
+                  <p key={index} className="text-gray-700 dark:text-gray-200">{step}</p>
                 ))}
               </div>
             </div>
@@ -299,7 +299,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
           <div className="flex justify-end gap-4 mt-6">
             <Button 
               variant="outline"
-              className="bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200"
+              className="bg-gray-100 dark:bg-white/[0.06] border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-white/10"
               onClick={() => setShowForumComments(!showForumComments)}
             >
               <MessageCircle className="w-4 h-4 mr-2" />
@@ -358,7 +358,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
             <ChevronLeft className="w-4 h-4 mr-2" />
             Voltar aos Módulos
           </Button>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
             Lição {activeContentIndex + 1} de {activeModule.lessons.length}
           </span>
         </div>
@@ -367,24 +367,24 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
           <h2 className="text-xl font-bold">{activeModule.title}</h2>
           <Progress 
             value={(activeContentIndex / activeModule.lessons.length) * 100} 
-            className="h-2 mt-2 bg-white/20"
+            className="h-2 mt-2 bg-white/20 dark:bg-white/[0.05]"
           />
         </Card>
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-              <ContentIcon className="w-6 h-6 text-purple-600" />
+            <div className="w-12 h-12 bg-purple-100 dark:bg-purple-500/10 rounded-xl flex items-center justify-center">
+              <ContentIcon className="w-6 h-6 text-purple-600 dark:text-purple-300" />
             </div>
             <div>
-              <span className="text-xs text-purple-600 font-medium uppercase">
+              <span className="text-xs text-purple-600 dark:text-purple-300 font-medium uppercase">
                 {currentContent.type === 'video' ? 'Vídeo' : 
                  currentContent.type === 'reading' ? 'Leitura' :
                  currentContent.type === 'practice' ? 'Desafio' :
                  currentContent.type === 'quiz' ? 'Quiz' : 'Projeto'}
               </span>
-              <h3 className="text-xl font-bold text-gray-800">{currentContent.title}</h3>
-              <p className="text-sm text-gray-500">{currentContent.duration}</p>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{currentContent.title}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{currentContent.duration}</p>
             </div>
           </div>
 
@@ -404,7 +404,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
 
           {currentContent.type !== 'quiz' && (
             <div className="prose max-w-none">
-              <div className="text-gray-700 whitespace-pre-wrap leading-relaxed">
+              <div className="text-gray-700 dark:text-gray-200 whitespace-pre-wrap leading-relaxed">
                 {currentContent.content.split('\n').map((line, i) => {
                   if (line.startsWith('# ')) {
                     return <h2 key={i} className="text-2xl font-bold mt-6 mb-3">{line.slice(2)}</h2>;
@@ -431,8 +431,8 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
           {currentContent.type === 'quiz' && quizData && (
             <>
               <div className="prose max-w-none mb-6">
-                <div className="bg-white p-6 rounded-lg border border-gray-200">
-                  <p className="text-gray-800 whitespace-pre-line font-medium">{quizData.question}</p>
+                <div className="bg-white dark:bg-white/[0.05] p-6 rounded-lg border border-gray-200 dark:border-white/10">
+                  <p className="text-gray-800 dark:text-gray-100 whitespace-pre-line font-medium">{quizData.question}</p>
                 </div>
               </div>
               
@@ -449,12 +449,12 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                       disabled={showCorrect}
                       className={`w-full p-4 text-left rounded-lg border-2 transition-all ${
                         showCorrect
-                          ? 'bg-green-100 border-green-500 text-green-800'
+                          ? 'bg-green-100 dark:bg-green-500/10 border-green-500 text-green-800 dark:text-green-300'
                           : showIncorrect
-                          ? 'bg-red-100 border-red-500 text-red-800'
+                          ? 'bg-red-100 dark:bg-red-500/10 border-red-500 text-red-800 dark:text-red-300'
                           : isSelected && !answerSubmitted
-                          ? 'border-purple-500 bg-purple-50 text-gray-800'
-                          : 'border-gray-200 bg-white text-gray-800 hover:bg-gray-50 hover:border-gray-300'
+                          ? 'border-purple-500 bg-purple-50 dark:bg-purple-500/10 text-gray-800 dark:text-gray-100'
+                          : 'border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-white/[0.06] hover:border-gray-300'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -475,15 +475,15 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                       </div>
                       
                       {showCorrect && (
-                        <div className="mt-3 p-3 bg-green-200 rounded border border-green-400 ml-11">
-                          <p className="text-green-800 text-sm font-medium">
+                        <div className="mt-3 p-3 bg-green-200 dark:bg-green-500/20 rounded border border-green-400 ml-11">
+                          <p className="text-green-800 dark:text-green-300 text-sm font-medium">
                             Correta! Parabéns, você acertou!
                           </p>
                         </div>
                       )}
                       {showIncorrect && (
-                        <div className="mt-3 p-3 bg-red-200 rounded border border-red-400 ml-11">
-                          <p className="text-red-800 text-sm font-medium">
+                        <div className="mt-3 p-3 bg-red-200 dark:bg-red-500/20 rounded border border-red-400 ml-11">
+                          <p className="text-red-800 dark:text-red-300 text-sm font-medium">
                             Incorreta. Tente novamente!
                           </p>
                         </div>
@@ -541,21 +541,21 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">Módulos de {categoryName}</h2>
-        <p className="text-gray-600">
+        <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Módulos de {categoryName}</h2>
+        <p className="text-gray-600 dark:text-gray-400">
           Cursos completos com mais de 10 lições, desafio final e certificado de conclusão!
         </p>
       </div>
 
       {!isPathCompleted && (
-        <Card className="p-6 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
+        <Card className="p-6 bg-gradient-to-r from-amber-50 dark:from-amber-950/40 to-orange-50 dark:to-orange-950/40 border-amber-200 dark:border-amber-400/25">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
-              <BookOpen className="w-6 h-6 text-amber-600" />
+            <div className="w-12 h-12 bg-amber-100 dark:bg-amber-500/10 rounded-full flex items-center justify-center">
+              <BookOpen className="w-6 h-6 text-amber-600 dark:text-amber-300" />
             </div>
             <div>
-              <h3 className="font-bold text-amber-800">Módulos Bloqueados</h3>
-              <p className="text-amber-700 text-sm">
+              <h3 className="font-bold text-amber-800 dark:text-amber-300">Módulos Bloqueados</h3>
+              <p className="text-amber-700 dark:text-amber-300 text-sm">
                 Complete a Trilha de {categoryName} para desbloquear os módulos avançados!
               </p>
             </div>
@@ -565,7 +565,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
 
       {modules.length === 0 ? (
         <Card className="p-8 text-center">
-          <p className="text-gray-500">
+          <p className="text-gray-500 dark:text-gray-400">
             Ainda não há módulos disponíveis para {categoryName}. Em breve teremos novos conteúdos!
           </p>
         </Card>
@@ -581,7 +581,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
               >
                 <div className={`${module.color} p-4 text-white`}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white/20 dark:bg-white/[0.05] rounded-xl flex items-center justify-center">
                       <ModuleIcon className="w-6 h-6" />
                     </div>
                     <div>
@@ -591,8 +591,8 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                   </div>
                 </div>
                 <div className="p-4">
-                  <p className="text-sm text-gray-600 mb-3">{module.description}</p>
-                  <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{module.description}</p>
+                  <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <span>{module.totalLessons} lições + desafio</span>
                     <span>🔒</span>
                   </div>
@@ -617,7 +617,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
               >
                 <div className={`${module.color} p-4 text-white`}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white/20 dark:bg-white/[0.05] rounded-xl flex items-center justify-center">
                       {completed ? (
                         <CheckCircle className="w-6 h-6" />
                       ) : (
@@ -631,16 +631,16 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                   </div>
                 </div>
                 <div className="p-4">
-                  <p className="text-sm text-gray-600 mb-3">{module.description}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{module.description}</p>
                   
-                  <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+                  <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
                     <span>{module.totalLessons} lições + desafio</span>
                     <span>{progress}%</span>
                   </div>
                   <Progress value={progress} className="h-2" />
 
                   {completed && (
-                    <div className="mt-3 flex items-center gap-2 text-green-600 text-sm">
+                    <div className="mt-3 flex items-center gap-2 text-green-600 dark:text-green-300 text-sm">
                       <Award className="w-4 h-4" />
                       Certificado Conquistado!
                     </div>
@@ -653,7 +653,7 @@ export const ScienceModules = ({ onActivity, selectedArea, userName, onModuleCom
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-8 w-8 p-0 bg-white/80"
+                      className="h-8 w-8 p-0 bg-white/80 dark:bg-white/[0.05]"
                       onClick={(e) => {
                         e.stopPropagation();
                         toast({ title: "Edição", description: "Funcionalidade de edição em desenvolvimento" });

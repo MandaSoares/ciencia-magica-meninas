@@ -321,7 +321,7 @@ export const BlogManagement = () => {
       {posts.length === 0 ? (
         <Card className="p-6 text-center">
           <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-500">Nenhum post encontrado</p>
+          <p className="text-gray-500 dark:text-gray-400">Nenhum post encontrado</p>
         </Card>
       ) : (
         <div className="space-y-3">
@@ -333,8 +333,8 @@ export const BlogManagement = () => {
                     {post.emoji || "📝"}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-800">{post.title}</h4>
-                    <p className="text-sm text-gray-500 line-clamp-1">{post.excerpt}</p>
+                    <h4 className="font-semibold text-gray-800 dark:text-gray-100">{post.title}</h4>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">{post.excerpt}</p>
                     <div className="flex items-center gap-2 mt-1 text-xs text-gray-400">
                       <span>{post.category}</span>
                       <span>•</span>

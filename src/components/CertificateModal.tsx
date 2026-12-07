@@ -60,7 +60,7 @@ export const CertificateModal = ({
         {/* Certificate Preview */}
         <div
           ref={certificateRef}
-          className="bg-gradient-to-br from-purple-100 via-pink-50 to-purple-100 p-8 rounded-lg border-4 border-purple-300 relative overflow-hidden"
+          className="bg-gradient-to-br from-purple-100 dark:from-purple-950/40 via-pink-50 dark:via-pink-950/40 to-purple-100 dark:to-purple-950/40 p-8 rounded-lg border-4 border-purple-300 dark:border-purple-400/25 relative overflow-hidden"
         >
           {/* Decorative elements */}
           <div className="absolute top-0 left-0 w-20 h-20 border-t-4 border-l-4 border-purple-400 rounded-tl-lg"></div>
@@ -75,29 +75,29 @@ export const CertificateModal = ({
               </div>
             </div>
 
-            <h2 className="text-3xl font-bold text-purple-800">
+            <h2 className="text-3xl font-bold text-purple-800 dark:text-purple-300">
               Certificado de Conclusão
             </h2>
 
-            <p className="text-gray-600">Este certificado é conferido a</p>
+            <p className="text-gray-600 dark:text-gray-400">Este certificado é conferido a</p>
 
-            <h3 className="text-2xl font-bold text-gray-800 py-2 border-b-2 border-purple-300 inline-block">
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 py-2 border-b-2 border-purple-300 dark:border-purple-400/25 inline-block">
               {userName}
             </h3>
 
-            <p className="text-gray-600">
+            <p className="text-gray-600 dark:text-gray-400">
               por concluir com sucesso o módulo
             </p>
 
-            <h4 className="text-xl font-semibold text-purple-700">
+            <h4 className="text-xl font-semibold text-purple-700 dark:text-purple-300">
               "{moduleName}"
             </h4>
 
             <div className="pt-4">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Carga horária: {moduleHours}
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Concluído em {completionDate}
               </p>
             </div>
@@ -105,9 +105,9 @@ export const CertificateModal = ({
             <div className="pt-6 flex justify-center">
               <div className="text-center">
                 <div className="w-48 border-t-2 border-purple-400 mx-auto mb-2"></div>
-                <p className="text-lg font-script italic text-purple-700">Maria Silva Santos</p>
-                <p className="text-xs text-gray-500">Diretora de Educação</p>
-                <p className="text-sm font-semibold text-purple-600 mt-1">ScienceGirls</p>
+                <p className="text-lg font-script italic text-purple-700 dark:text-purple-300">Maria Silva Santos</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Diretora de Educação</p>
+                <p className="text-sm font-semibold text-purple-600 dark:text-purple-300 mt-1">ScienceGirls</p>
               </div>
             </div>
           </div>

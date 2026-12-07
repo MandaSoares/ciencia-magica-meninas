@@ -215,7 +215,7 @@ export const RichTextEditor = ({
     <div className="space-y-2">
       <Label>{label} {required && "*"}</Label>
       
-      <div className="flex flex-wrap gap-1 p-2 bg-gray-100 rounded-t-lg border border-b-0 border-gray-200">
+      <div className="flex flex-wrap gap-1 p-2 bg-gray-100 dark:bg-white/[0.06] rounded-t-lg border border-b-0 border-gray-200 dark:border-white/10">
         <Button
           type="button"
           variant="ghost"
@@ -310,7 +310,7 @@ export const RichTextEditor = ({
         className="hidden"
       />
 
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-500 dark:text-gray-400">
         Dica: Use **texto** para negrito, *texto* para itálico
         {showImageUpload && ". Clique nos ícones para inserir imagens e vídeos."}
       </p>

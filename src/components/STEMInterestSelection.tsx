@@ -27,8 +27,8 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
       title: "Ciência",
       description: "Explore os mistérios do universo",
       icon: Microscope,
-      bgColor: "bg-white hover:bg-blue-50",
-      iconBgColor: "bg-blue-100",
+      bgColor: "bg-white dark:bg-white/[0.05] hover:bg-blue-50 dark:hover:bg-blue-500/10",
+      iconBgColor: "bg-blue-100 dark:bg-blue-500/10",
       examples: ["Química", "Física", "Biologia", "Astronomia"]
     },
     {
@@ -36,8 +36,8 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
       title: "Tecnologia",
       description: "Domine as ferramentas do futuro",
       icon: Cpu,
-      bgColor: "bg-white hover:bg-green-50",
-      iconBgColor: "bg-green-100",
+      bgColor: "bg-white dark:bg-white/[0.05] hover:bg-green-50 dark:hover:bg-green-500/10",
+      iconBgColor: "bg-green-100 dark:bg-green-500/10",
       examples: ["Programação", "Apps", "Inteligência Artificial", "Robôs"]
     },
     {
@@ -45,8 +45,8 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
       title: "Engenharia",
       description: "Construa soluções incríveis",
       icon: Wrench,
-      bgColor: "bg-white hover:bg-orange-50",
-      iconBgColor: "bg-orange-100",
+      bgColor: "bg-white dark:bg-white/[0.05] hover:bg-orange-50 dark:hover:bg-orange-500/10",
+      iconBgColor: "bg-orange-100 dark:bg-orange-500/10",
       examples: ["Mecânica", "Civil", "Eletrônica", "Biomédica"]
     },
     {
@@ -54,8 +54,8 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
       title: "Matemática",
       description: "Desvende padrões e lógica",
       icon: Calculator,
-      bgColor: "bg-white hover:bg-pink-50",
-      iconBgColor: "bg-pink-100",
+      bgColor: "bg-white dark:bg-white/[0.05] hover:bg-pink-50 dark:hover:bg-pink-500/10",
+      iconBgColor: "bg-pink-100 dark:bg-pink-500/10",
       examples: ["Álgebra", "Geometria", "Estatística", "Cálculo"]
     }
   ];
@@ -102,30 +102,30 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
                 key={area.id}
                 className={`p-6 cursor-pointer transition-all duration-300 hover:scale-105 border-2 ${
                   isSelected 
-                    ? 'ring-4 ring-purple-300 border-purple-400 bg-gradient-to-br from-purple-50 to-pink-50' 
-                    : `border-gray-100 ${area.bgColor} hover:shadow-xl`
+                    ? 'ring-4 ring-purple-300 border-purple-400 bg-gradient-to-br from-purple-50 dark:from-purple-950/40 to-pink-50 dark:to-pink-950/40' 
+                    : `border-gray-100 dark:border-white/10 ${area.bgColor} hover:shadow-xl`
                 }`}
                 onClick={() => toggleInterest(area.id)}
               >
                 <div className="flex items-start space-x-4">
                   <div className={`w-14 h-14 ${area.iconBgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                    <Icon className="w-7 h-7 text-gray-700" />
+                    <Icon className="w-7 h-7 text-gray-700 dark:text-gray-200" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xl font-bold text-gray-800">{area.title}</h3>
+                      <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{area.title}</h3>
                       {isSelected && (
                         <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center">
                           <span className="text-white text-sm">✓</span>
                         </div>
                       )}
                     </div>
-                    <p className="text-gray-600 mb-3">{area.description}</p>
+                    <p className="text-gray-600 dark:text-gray-400 mb-3">{area.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {area.examples.map((example, index) => (
                         <span
                           key={index}
-                          className="px-2 py-1 bg-gray-100 text-gray-600 rounded-full text-xs"
+                          className="px-2 py-1 bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400 rounded-full text-xs"
                         >
                           {example}
                         </span>
@@ -139,7 +139,7 @@ export const STEMInterestSelection = ({ userName, onComplete }: STEMInterestSele
         </div>
 
         <div className="text-center">
-          <p className="text-gray-600 mb-4">
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
             {selectedInterests.length > 0 
               ? `${selectedInterests.length} área${selectedInterests.length > 1 ? 's' : ''} selecionada${selectedInterests.length > 1 ? 's' : ''}`
               : 'Selecione pelo menos uma área para continuar'

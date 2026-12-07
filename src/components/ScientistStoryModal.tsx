@@ -46,10 +46,10 @@ export const ScientistStoryModal = ({
             <div>
               <DialogTitle className="text-2xl">{scientist.name}</DialogTitle>
               <div className="flex items-center space-x-2 mt-1">
-                <Badge variant="secondary" className="bg-purple-100 text-purple-700">
+                <Badge variant="secondary" className="bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300">
                   {scientist.field}
                 </Badge>
-                <span className="text-sm text-gray-500">{scientist.year}</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400">{scientist.year}</span>
               </div>
             </div>
           </div>
@@ -57,11 +57,11 @@ export const ScientistStoryModal = ({
 
         <div className="space-y-6 mt-4">
           {/* Achievement */}
-          <div className="flex items-start space-x-3 p-4 bg-yellow-50 rounded-lg">
+          <div className="flex items-start space-x-3 p-4 bg-yellow-50 dark:bg-yellow-500/10 rounded-lg">
             <Award className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
             <div>
-              <h3 className="font-semibold text-gray-800">Principal Conquista</h3>
-              <p className="text-gray-700">{scientist.achievement}</p>
+              <h3 className="font-semibold text-gray-800 dark:text-gray-100">Principal Conquista</h3>
+              <p className="text-gray-700 dark:text-gray-200">{scientist.achievement}</p>
             </div>
           </div>
 
@@ -69,10 +69,10 @@ export const ScientistStoryModal = ({
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <BookOpen className="w-5 h-5 text-purple-500" />
-              <h3 className="text-lg font-semibold text-gray-800">História Completa</h3>
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">História Completa</h3>
             </div>
             <div className="prose max-w-none">
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+              <p className="text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-line">
                 {scientist.fullStory}
               </p>
             </div>
@@ -80,21 +80,21 @@ export const ScientistStoryModal = ({
 
           {/* Interesting Facts */}
           <div className="space-y-3">
-            <h3 className="font-semibold text-gray-800">Fatos Interessantes</h3>
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100">Fatos Interessantes</h3>
             <ul className="space-y-2">
               {scientist.facts.map((fact, index) => (
                 <li key={index} className="flex items-start">
                   <span className="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                  <span className="text-gray-700">{fact}</span>
+                  <span className="text-gray-700 dark:text-gray-200">{fact}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Timeline */}
-          <div className="flex items-center space-x-2 p-4 bg-gray-50 rounded-lg">
-            <Calendar className="w-5 h-5 text-gray-500" />
-            <span className="text-gray-600">Período de vida: {scientist.year}</span>
+          <div className="flex items-center space-x-2 p-4 bg-gray-50 dark:bg-white/[0.06] rounded-lg">
+            <Calendar className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+            <span className="text-gray-600 dark:text-gray-400">Período de vida: {scientist.year}</span>
           </div>
         </div>
       </DialogContent>

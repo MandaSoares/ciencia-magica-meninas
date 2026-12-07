@@ -79,7 +79,7 @@ export const StaffOverview = ({
     <div className="space-y-8">
       <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-500 p-6 sm:p-8 text-white shadow-xl shadow-pink-300/40 dark:shadow-none">
         <div aria-hidden className="stem-doodles absolute inset-0 opacity-20 mix-blend-overlay" />
-        <div aria-hidden className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/15 blur-2xl" />
+        <div aria-hidden className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/15 dark:bg-white/[0.05] blur-2xl" />
         <div className="relative flex items-center gap-5">
           <Lumi size={96} mood="cheer" className="hidden shrink-0 drop-shadow-lg sm:block" />
           <div className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ export const StaffOverview = ({
                   type="button"
                   onClick={() => onNavigate(s)}
                   style={{ ["--btn-shadow" as string]: "#fbcfe8" }}
-                  className="btn-3d inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 font-display text-sm font-bold text-pink-600"
+                  className="btn-3d inline-flex h-10 items-center gap-1.5 rounded-xl bg-white dark:bg-white/[0.05] px-4 font-display text-sm font-bold text-pink-600 dark:text-pink-300"
                 >
                   <Plus className="h-4 w-4" /> {label}
                 </button>
@@ -113,7 +113,7 @@ export const StaffOverview = ({
           onClick={() => onNavigate("comentarios")}
           className="w-full flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left transition hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:bg-amber-950/50"
         >
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+          <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-300 shrink-0" />
           <span className="text-sm text-amber-900 dark:text-amber-200">
             <strong>{data?.reports || 0} denúncia(s) aberta(s)</strong> e <strong>{data?.hidden || 0} comentário(s) oculto(s)</strong> aguardando revisão.
           </span>
@@ -144,7 +144,7 @@ export const StaffOverview = ({
                 <p className="mt-3 font-semibold text-gray-800 dark:text-gray-100">
                   {c.label}
                   {c.table === "career_areas_content" && data ? (
-                    <span className="block text-xs font-normal text-gray-500">{data.womenCount} mulheres inspiradoras</span>
+                    <span className="block text-xs font-normal text-gray-500 dark:text-gray-400">{data.womenCount} mulheres inspiradoras</span>
                   ) : null}
                 </p>
                 <div className="mt-3 flex gap-1.5">
@@ -179,7 +179,7 @@ export const StaffOverview = ({
             </button>
           </div>
           {data && data.recent.length === 0 ? (
-            <p className="py-8 text-center text-sm text-gray-500">Nenhum comentário ainda.</p>
+            <p className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">Nenhum comentário ainda.</p>
           ) : (
             <ul className="divide-y divide-gray-100 dark:divide-gray-700">
               {(data?.recent || []).map((c) => (
@@ -211,7 +211,7 @@ export const StaffOverview = ({
               </div>
               <div>
                 <p className="text-2xl font-black text-gray-900 dark:text-white">{data?.blog ?? "–"}</p>
-                <p className="text-sm text-gray-500">posts no blog</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">posts no blog</p>
               </div>
             </div>
           </button>
@@ -228,7 +228,7 @@ export const StaffOverview = ({
                 </div>
                 <div>
                   <p className="text-2xl font-black text-gray-900 dark:text-white">{data?.people?.students ?? "–"}</p>
-                  <p className="text-sm text-gray-500">estudantes · {data?.people?.staff ?? 0} na equipe</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">estudantes · {data?.people?.staff ?? 0} na equipe</p>
                 </div>
               </div>
             </button>

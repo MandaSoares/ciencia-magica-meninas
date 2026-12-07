@@ -166,15 +166,15 @@ export const Dashboard = ({
         {/* Boas-vindas com a Lumi */}
         <section className={cn("relative overflow-hidden rounded-[2rem] bg-gradient-to-br p-5 text-white shadow-xl sm:p-7 dark:shadow-none animate-slide-up", area.hero, area.glow)}>
           <div aria-hidden className="stem-doodles absolute inset-0 opacity-20 mix-blend-overlay" />
-          <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+          <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 dark:bg-white/[0.05] blur-2xl" />
           <div className="relative flex flex-col items-center gap-5 sm:flex-row sm:items-end">
             <Lumi size={112} mood={mood} className="shrink-0 drop-shadow-lg" />
             <div className="flex-1 text-center sm:text-left">
               <p className="font-display text-sm font-medium uppercase tracking-widest text-white/80">{getLevelTitle(userLevel)} · nível {userLevel}</p>
               <h2 className="font-display text-3xl font-bold sm:text-4xl">Oi, {firstName}!</h2>
-              <div className="relative mt-3 inline-block max-w-md rounded-2xl bg-white px-4 py-3 text-left text-[15px] font-semibold text-fuchsia-900 shadow-md">
-                <span aria-hidden className="absolute -left-2 top-4 hidden h-4 w-4 rotate-45 bg-white sm:block" />
-                <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-white sm:hidden" />
+              <div className="relative mt-3 inline-block max-w-md rounded-2xl bg-white dark:bg-white/[0.05] px-4 py-3 text-left text-[15px] font-semibold text-fuchsia-900 dark:text-fuchsia-300 shadow-md">
+                <span aria-hidden className="absolute -left-2 top-4 hidden h-4 w-4 rotate-45 bg-white dark:bg-white/[0.05] sm:block" />
+                <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-white dark:bg-white/[0.05] sm:hidden" />
                 <span className="relative">{message}</span>
               </div>
             </div>
@@ -184,7 +184,7 @@ export const Dashboard = ({
               type="button"
               onClick={() => go("path")}
               style={{ ["--btn-shadow" as string]: "#fbcfe8" }}
-              className="btn-3d inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white px-7 font-display text-lg font-bold uppercase tracking-wide text-pink-600"
+              className="btn-3d inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white dark:bg-white/[0.05] px-7 font-display text-lg font-bold uppercase tracking-wide text-pink-600 dark:text-pink-300"
             >
               {allDone ? "Rever trilha" : doneCount > 0 ? "Continuar" : "Começar"} <ArrowRight className="h-5 w-5" />
             </button>
@@ -242,7 +242,7 @@ export const Dashboard = ({
             <button
               type="button"
               onClick={() => go("path")}
-              className="shrink-0 rounded-xl border-2 border-pink-200 bg-white px-3 py-2 text-sm font-bold text-pink-600 transition hover:bg-pink-50 dark:border-white/10 dark:bg-white/5 dark:text-pink-300"
+              className="shrink-0 rounded-xl border-2 border-pink-200 bg-white px-3 py-2 text-sm font-bold text-pink-600 transition hover:bg-pink-50 dark:hover:bg-pink-500/10 dark:border-white/10 dark:bg-white/5 dark:text-pink-300"
             >
               Ver trilha
             </button>
@@ -304,7 +304,7 @@ export const Dashboard = ({
             {allDone && (
               <li className="flex flex-col items-center gap-1 pt-2">
                 <Trophy className="h-12 w-12 text-amber-400" />
-                <span className="font-display font-bold text-amber-600">Trilha completa!</span>
+                <span className="font-display font-bold text-amber-600 dark:text-amber-300">Trilha completa!</span>
               </li>
             )}
           </ol>

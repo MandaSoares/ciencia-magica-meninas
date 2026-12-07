@@ -277,7 +277,7 @@ const AppContent = () => {
 
   if (authLoading || adminLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-violet-50 dark:from-[#1a0b1f] dark:to-[#120d24] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 dark:via-rose-950/40 to-violet-50 dark:from-[#1a0b1f] dark:to-[#120d24] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -424,7 +424,7 @@ const AppContent = () => {
             <button
               type="button"
               onClick={() => setPreviewStudent(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/20 px-3 py-1.5 text-sm font-semibold hover:bg-white/30 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/20 dark:bg-white/[0.05] px-3 py-1.5 text-sm font-semibold hover:bg-white/30 dark:hover:bg-white/10 transition"
             >
               <ArrowLeft className="w-4 h-4" /> Voltar ao painel
             </button>

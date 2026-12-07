@@ -160,12 +160,12 @@ export const AddContentCard = ({
     <>
       <Card 
         onClick={() => setIsOpen(true)}
-        className={`p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 bg-purple-50/50 flex flex-col items-center justify-center min-h-[200px] ${cardClassName}`}
+        className={`p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 dark:border-purple-400/25 bg-purple-50/50 dark:bg-purple-500/10 flex flex-col items-center justify-center min-h-[200px] ${cardClassName}`}
       >
         <div className={`w-16 h-16 ${iconClassName} rounded-full flex items-center justify-center mb-4`}>
           <Plus className="w-8 h-8 text-white" />
         </div>
-        <span className="text-purple-600 font-semibold text-lg">{getCardLabel()}</span>
+        <span className="text-purple-600 dark:text-purple-300 font-semibold text-lg">{getCardLabel()}</span>
         <span className="text-purple-400 text-sm mt-1">Clique para adicionar</span>
       </Card>
 

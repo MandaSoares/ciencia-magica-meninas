@@ -258,12 +258,12 @@ export const AddLearningPathInline = ({ selectedArea, onContentChange, canEditCo
       <div className="flex justify-center mb-8">
         <Card 
           onClick={() => setIsEditing(true)}
-          className="p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 bg-purple-50/50 flex flex-col items-center justify-center max-w-md w-full"
+          className="p-6 hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-dashed border-purple-300 dark:border-purple-400/25 bg-purple-50/50 dark:bg-purple-500/10 flex flex-col items-center justify-center max-w-md w-full"
         >
           <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-4">
             <Plus className="w-8 h-8 text-white" />
           </div>
-          <span className="text-purple-600 font-semibold text-lg">Novo Nível</span>
+          <span className="text-purple-600 dark:text-purple-300 font-semibold text-lg">Novo Nível</span>
           <span className="text-purple-400 text-sm mt-1">Clique para adicionar</span>
         </Card>
       </div>
@@ -272,9 +272,9 @@ export const AddLearningPathInline = ({ selectedArea, onContentChange, canEditCo
 
   return (
     <div className="mb-8 animate-fade-in">
-      <Card className="p-6 border-2 border-purple-300 bg-white">
+      <Card className="p-6 border-2 border-purple-300 dark:border-purple-400/25 bg-white dark:bg-white/[0.05]">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-bold text-gray-800">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">
             {step === 'info' ? 'Informações do Nível' : 'Lições do Nível'}
           </h3>
           <Button variant="ghost" size="sm" onClick={resetForm}>
@@ -329,13 +329,13 @@ export const AddLearningPathInline = ({ selectedArea, onContentChange, canEditCo
                     const Icon = typeInfo?.icon || BookOpen;
                     const isEditingThis = editingLessonIndex === index;
                     return (
-                      <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${isEditingThis ? 'bg-purple-100 ring-2 ring-purple-500' : 'bg-gray-50'}`}>
+                      <div key={index} className={`flex items-center gap-3 p-3 rounded-lg ${isEditingThis ? 'bg-purple-100 dark:bg-purple-500/10 ring-2 ring-purple-500' : 'bg-gray-50 dark:bg-white/[0.06]'}`}>
                         <div className={`w-8 h-8 ${typeInfo?.color} rounded flex items-center justify-center`}>
                           <Icon className="w-4 h-4 text-white" />
                         </div>
                         <div className="flex-1">
-                          <p className="font-medium text-gray-800">{lesson.title}</p>
-                          <p className="text-xs text-gray-500">{typeInfo?.label} • {lesson.duration}</p>
+                          <p className="font-medium text-gray-800 dark:text-gray-100">{lesson.title}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{typeInfo?.label} • {lesson.duration}</p>
                         </div>
                         <Button variant="ghost" size="sm" onClick={() => loadLessonForEdit(lesson, index)}>
                           <Edit2 className="w-4 h-4 text-blue-500" />
@@ -351,8 +351,8 @@ export const AddLearningPathInline = ({ selectedArea, onContentChange, canEditCo
             )}
 
             {/* Formulário para nova lição */}
-            <Card className="p-4 bg-purple-50 border-purple-200">
-              <h4 className="font-semibold text-gray-800 mb-4">
+            <Card className="p-4 bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-400/25">
+              <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">
                 {editingLessonIndex !== null ? `Editando Lição ${editingLessonIndex + 1}` : 'Adicionar Nova Lição'}
               </h4>
               
@@ -366,7 +366,7 @@ export const AddLearningPathInline = ({ selectedArea, onContentChange, canEditCo
                       className={`p-3 rounded-lg flex flex-col items-center gap-1 transition-all ${
                         lessonType === type.value 
                           ? `${type.color} text-white` 
-                          : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                          : 'bg-white dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/[0.06]'
                       }`}
                     >
                       <Icon className="w-5 h-5" />

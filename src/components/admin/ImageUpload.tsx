@@ -108,7 +108,7 @@ export const ImageUpload = ({
       
       {/* Preview */}
       {preview && (
-        <div className="relative w-full max-w-[200px] aspect-square rounded-lg overflow-hidden border border-gray-200">
+        <div className="relative w-full max-w-[200px] aspect-square rounded-lg overflow-hidden border border-gray-200 dark:border-white/10">
           <img 
             src={preview} 
             alt="Preview" 
@@ -131,19 +131,19 @@ export const ImageUpload = ({
       {!preview && (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 transition-colors"
+          className="border-2 border-dashed border-gray-300 dark:border-white/10 rounded-lg p-6 text-center cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-500/10 transition-colors"
         >
           {isUploading ? (
             <div className="flex flex-col items-center gap-2">
               <Loader2 className="w-8 h-8 text-purple-500 animate-spin" />
-              <span className="text-sm text-gray-500">Enviando...</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">Enviando...</span>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-purple-100 dark:bg-purple-500/10 rounded-full flex items-center justify-center">
                 <ImageIcon className="w-6 h-6 text-purple-500" />
               </div>
-              <span className="text-sm text-gray-600">Clique para fazer upload</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Clique para fazer upload</span>
               <span className="text-xs text-gray-400">JPG, PNG, GIF, WEBP (máx. {maxSizeMB}MB)</span>
             </div>
           )}

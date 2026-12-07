@@ -118,9 +118,9 @@ export const EditBlogPostInline = ({ post, onSave, onCancel }: EditBlogPostInlin
   };
 
   return (
-    <Card className="p-6 border-2 border-purple-300 bg-purple-50/30">
+    <Card className="p-6 border-2 border-purple-300 dark:border-purple-400/25 bg-purple-50/30 dark:bg-purple-500/10">
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-lg font-bold text-gray-800">Editar Post</h3>
+        <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">Editar Post</h3>
         <Button variant="ghost" size="sm" onClick={onCancel}>
           <X className="w-4 h-4" />
         </Button>

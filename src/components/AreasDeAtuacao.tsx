@@ -36,7 +36,7 @@ const areaMetadata: Record<string, { name: string; icon: string; color: string; 
     icon: "🔬",
     color: "bg-green-500",
     gradient: "from-emerald-500 to-teal-500",
-    light: "from-emerald-50 to-teal-50",
+    light: "from-emerald-50 dark:from-emerald-950/40 to-teal-50 dark:to-teal-950/40",
     description: "Explore o mundo através da pesquisa e descoberta"
   },
   technology: {
@@ -44,7 +44,7 @@ const areaMetadata: Record<string, { name: string; icon: string; color: string; 
     icon: "💻",
     color: "bg-blue-500",
     gradient: "from-blue-500 to-indigo-500",
-    light: "from-blue-50 to-indigo-50",
+    light: "from-blue-50 dark:from-blue-950/40 to-indigo-50 dark:to-indigo-950/40",
     description: "Crie o futuro com código e inovação"
   },
   engineering: {
@@ -52,7 +52,7 @@ const areaMetadata: Record<string, { name: string; icon: string; color: string; 
     icon: "⚙️",
     color: "bg-orange-500",
     gradient: "from-orange-500 to-amber-500",
-    light: "from-orange-50 to-amber-50",
+    light: "from-orange-50 dark:from-orange-950/40 to-amber-50 dark:to-amber-950/40",
     description: "Construa soluções para problemas do mundo real"
   },
   math: {
@@ -60,7 +60,7 @@ const areaMetadata: Record<string, { name: string; icon: string; color: string; 
     icon: "📐",
     color: "bg-purple-500",
     gradient: "from-purple-500 to-violet-500",
-    light: "from-purple-50 to-violet-50",
+    light: "from-purple-50 dark:from-purple-950/40 to-violet-50 dark:to-violet-950/40",
     description: "A linguagem universal do universo"
   }
 };
@@ -134,10 +134,10 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
                 {selectedCareer?.name}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-3">{selectedWoman.name}</h2>
-            <div className={`flex items-start gap-3 mb-5 p-4 bg-gradient-to-r ${currentAreaMeta.light} rounded-2xl border border-gray-100`}>
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">{selectedWoman.name}</h2>
+            <div className={`flex items-start gap-3 mb-5 p-4 bg-gradient-to-r ${currentAreaMeta.light} rounded-2xl border border-gray-100 dark:border-white/10`}>
               <Award className="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" />
-              <p className="text-gray-700 font-semibold text-sm">{selectedWoman.achievement}</p>
+              <p className="text-gray-700 dark:text-gray-200 font-semibold text-sm">{selectedWoman.achievement}</p>
             </div>
             <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
               <Star className="w-5 h-5 text-yellow-500" />
@@ -172,7 +172,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
 
         <div className="flex items-center gap-2">
           <Users className="w-5 h-5 text-purple-500" />
-          <h3 className="text-lg font-bold text-gray-800">{getAreaLabel(selectedArea)} Inspiradoras</h3>
+          <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">{getAreaLabel(selectedArea)} Inspiradoras</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -185,8 +185,8 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
             >
               <WomanAvatar name={woman.name} src={woman.image} gradient={currentAreaMeta.gradient} className="h-56 sm:h-64" imgClassName="group-hover:scale-105 transition-transform duration-500" />
               <div className="p-4">
-                <h4 className="font-bold text-gray-800 mb-1">{woman.name}</h4>
-                <p className="text-sm text-gray-500 mb-3 line-clamp-2">{woman.achievement}</p>
+                <h4 className="font-bold text-gray-800 dark:text-gray-100 mb-1">{woman.name}</h4>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">{woman.achievement}</p>
                 <Button className={`w-full bg-gradient-to-r ${currentAreaMeta.gradient} hover:opacity-90 rounded-xl`}>
                   Ler história
                   <ChevronRight className="w-4 h-4 ml-2" />
@@ -211,7 +211,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
     <div className="space-y-6">
       <div className={`bg-gradient-to-r ${currentAreaMeta.gradient} text-white p-6 rounded-2xl animate-slide-up shadow-lg`}>
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-sm animate-float">
+          <div className="w-14 h-14 bg-white/20 dark:bg-white/[0.05] rounded-2xl flex items-center justify-center text-3xl backdrop-blur-sm animate-float">
             {currentAreaMeta.icon}
           </div>
           <div>
@@ -223,15 +223,15 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
 
       <div className="flex items-center gap-2">
         <Briefcase className="w-5 h-5 text-purple-500" />
-        <h3 className="text-lg font-bold text-gray-800">Carreiras em {currentAreaMeta.name}</h3>
+        <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">Carreiras em {currentAreaMeta.name}</h3>
       </div>
 
       {(!careers || careers.length === 0) ? (
         <Card className="p-8 text-center">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-gray-100 dark:bg-white/[0.06] rounded-full flex items-center justify-center mx-auto mb-4">
             <Briefcase className="w-8 h-8 text-gray-400" />
           </div>
-          <p className="text-gray-500">Nenhuma carreira cadastrada para esta área ainda.</p>
+          <p className="text-gray-500 dark:text-gray-400">Nenhuma carreira cadastrada para esta área ainda.</p>
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -249,7 +249,7 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-8 w-8 p-0 bg-white/90 backdrop-blur-sm"
+                      className="h-8 w-8 p-0 bg-white/90 dark:bg-white/[0.05] backdrop-blur-sm"
                       onClick={(e) => {
                         e.stopPropagation();
                         setEditingCareer(career);
@@ -276,16 +276,16 @@ export const AreasDeAtuacao = ({ onActivity, selectedArea = "science" }: AreasDe
                   <div className={`w-11 h-11 bg-gradient-to-br ${currentAreaMeta.gradient} rounded-xl flex items-center justify-center shadow-sm`}>
                     <Briefcase className="w-5 h-5 text-white" />
                   </div>
-                  <h4 className="font-bold text-gray-800">{career.name}</h4>
+                  <h4 className="font-bold text-gray-800 dark:text-gray-100">{career.name}</h4>
                 </div>
-                <p className="text-sm text-gray-500 mb-4 line-clamp-2">{career.description}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2">{career.description}</p>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/10 px-3 py-1.5 rounded-full">
                     <Users className="w-3.5 h-3.5" />
                     {career.women.length} inspirações
                   </span>
                   <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${currentAreaMeta.light} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                    <ChevronRight className="w-4 h-4 text-gray-500" />
+                    <ChevronRight className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                   </div>
                 </div>
               </div>

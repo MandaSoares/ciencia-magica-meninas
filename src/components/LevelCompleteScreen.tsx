@@ -94,7 +94,7 @@ export const LevelCompleteScreen = ({
         </p>
 
         {/* XP earned */}
-        <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-2xl px-6 py-3 mb-6 animate-pop-in" style={{ animationDelay: "0.8s" }}>
+        <div className="inline-flex items-center gap-2 bg-white/20 dark:bg-white/[0.05] backdrop-blur-sm rounded-2xl px-6 py-3 mb-6 animate-pop-in" style={{ animationDelay: "0.8s" }}>
           <Sparkles className="w-6 h-6 text-yellow-300" />
           <span className="text-2xl font-black">+{pointsEarned} XP</span>
         </div>
@@ -108,7 +108,7 @@ export const LevelCompleteScreen = ({
                 className={`w-4 h-4 rounded-full transition-all ${
                   i < totalCompleted
                     ? "bg-yellow-300 shadow-lg"
-                    : "bg-white/30"
+                    : "bg-white/30 dark:bg-white/[0.05]"
                 }`}
               />
             ))}
@@ -120,7 +120,7 @@ export const LevelCompleteScreen = ({
 
         <Button
           onClick={onContinue}
-          className="bg-white text-purple-600 hover:bg-white/90 px-8 py-6 text-lg font-bold rounded-2xl shadow-xl animate-pop-in"
+          className="bg-white dark:bg-white/[0.05] text-purple-600 dark:text-purple-300 hover:bg-white/90 dark:hover:bg-white/10 px-8 py-6 text-lg font-bold rounded-2xl shadow-xl animate-pop-in"
           style={{ animationDelay: "1.2s" }}
         >
           Continuar

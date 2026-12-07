@@ -195,10 +195,10 @@ export const StaffWorkspace = ({ isAdmin, userName, userImage, onPreviewStudent,
               <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{userName}</p>
               <span className={cn("inline-block rounded-full px-2 py-0.5 text-[11px] font-bold", roleClass)}>{roleLabel}</span>
             </div>
-            <button type="button" onClick={toggleTheme} className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Alternar tema">
+            <button type="button" onClick={toggleTheme} className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Alternar tema">
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <button type="button" onClick={onLogout} className="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40" aria-label="Sair" title="Sair">
+            <button type="button" onClick={onLogout} className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40" aria-label="Sair" title="Sair">
               <LogOut className="w-4 h-4" />
             </button>
           </div>
@@ -211,13 +211,13 @@ export const StaffWorkspace = ({ isAdmin, userName, userImage, onPreviewStudent,
           <Brand size={30} textClassName="text-lg" compact />
           <span className={cn("ml-1 rounded-full px-2 py-0.5 text-[11px] font-bold", roleClass)}>{roleLabel}</span>
           <div className="ml-auto flex items-center">
-            <button type="button" onClick={onPreviewStudent} className="p-2 rounded-lg text-gray-500" aria-label="Ver como estudante">
+            <button type="button" onClick={onPreviewStudent} className="p-2 rounded-lg text-gray-500 dark:text-gray-400" aria-label="Ver como estudante">
               <Eye className="w-5 h-5" />
             </button>
-            <button type="button" onClick={toggleTheme} className="p-2 rounded-lg text-gray-500" aria-label="Alternar tema">
+            <button type="button" onClick={toggleTheme} className="p-2 rounded-lg text-gray-500 dark:text-gray-400" aria-label="Alternar tema">
               {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <button type="button" onClick={onLogout} className="p-2 rounded-lg text-gray-500" aria-label="Sair">
+            <button type="button" onClick={onLogout} className="p-2 rounded-lg text-gray-500 dark:text-gray-400" aria-label="Sair">
               <LogOut className="w-5 h-5" />
             </button>
           </div>
