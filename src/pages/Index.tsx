@@ -41,14 +41,15 @@ const AppContent = () => {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [authView, setAuthView] = useState<AuthView>('landing');
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
-  useEffect(() => {
-    document.documentElement.dataset.area = selectedArea || "";
-    return () => { delete document.documentElement.dataset.area; };
-  }, [selectedArea]);
   const [showAddAreaModal, setShowAddAreaModal] = useState(false);
   const [footerPage, setFooterPage] = useState<FooterPage>(null);
   // Equipe (admin/editora) pode ver a plataforma como estudante
   const [previewStudent, setPreviewStudent] = useState(false);
+  const themeArea = isEditor && !previewStudent ? "" : selectedArea || "";
+  useEffect(() => {
+    document.documentElement.dataset.area = themeArea;
+    return () => { delete document.documentElement.dataset.area; };
+  }, [themeArea]);
   const ALL_AREAS = ['science', 'technology', 'engineering', 'math'];
 
   const { progress, stats, streak, isPathCompleted, recordActivity, completeLesson, completeModule, completeExperiment } =
@@ -403,7 +404,7 @@ const AppContent = () => {
 
   return (
     <div className="relative isolate min-h-screen flex flex-col transition-colors duration-300">
-      <StemBackdrop area={isEditor ? null : selectedArea} />
+      <StemBackdrop area={isEditor && !previewStudent ? null : selectedArea} />
       <Header
         userPoints={progress?.points || 0}
         userLevel={progress?.level || 1}

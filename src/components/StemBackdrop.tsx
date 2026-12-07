@@ -2,11 +2,11 @@ import { cn } from "@/lib/utils";
 
 /** Paletas por área STEM: fundo, manchas de cor e rabiscos mudam quando a aluna troca de área. */
 const THEMES: Record<string, { base: string; dark: string; a: string; b: string; c: string }> = {
-  default: { base: "from-pink-50 via-rose-50/60 to-violet-50", dark: "dark:from-[#1a0b1f] dark:via-[#140a1a] dark:to-[#120d24]", a: "bg-pink-300/30", b: "bg-violet-300/25", c: "bg-fuchsia-200/30" },
-  science: { base: "from-emerald-50 via-teal-50/70 to-cyan-50", dark: "dark:from-[#07170f] dark:via-[#0a1a16] dark:to-[#08171c]", a: "bg-emerald-300/35", b: "bg-teal-300/30", c: "bg-lime-200/35" },
-  technology: { base: "from-sky-50 via-blue-50/70 to-indigo-50", dark: "dark:from-[#08111f] dark:via-[#0a1226] dark:to-[#0d0f26]", a: "bg-sky-300/35", b: "bg-indigo-300/30", c: "bg-cyan-200/35" },
-  engineering: { base: "from-orange-50 via-amber-50/70 to-rose-50", dark: "dark:from-[#1c0f06] dark:via-[#1a1008] dark:to-[#1c0a0e]", a: "bg-orange-300/35", b: "bg-amber-300/30", c: "bg-rose-200/35" },
-  math: { base: "from-violet-50 via-purple-50/70 to-fuchsia-50", dark: "dark:from-[#150b24] dark:via-[#160a22] dark:to-[#1a0a20]", a: "bg-violet-300/35", b: "bg-fuchsia-300/30", c: "bg-purple-200/35" },
+  default: { base: "from-pink-50 via-rose-50/60 to-violet-50", dark: "dark:from-[#1a0b1f] dark:via-[#140a1a] dark:to-[#120d24]", a: "bg-pink-300/45", b: "bg-violet-300/25", c: "bg-fuchsia-200/45" },
+  science: { base: "from-emerald-100 via-teal-50 to-cyan-100", dark: "dark:from-[#07170f] dark:via-[#0a1a16] dark:to-[#08171c]", a: "bg-emerald-300/50", b: "bg-teal-300/45", c: "bg-lime-200/50" },
+  technology: { base: "from-sky-100 via-blue-50 to-indigo-100", dark: "dark:from-[#08111f] dark:via-[#0a1226] dark:to-[#0d0f26]", a: "bg-sky-300/50", b: "bg-indigo-300/45", c: "bg-cyan-200/50" },
+  engineering: { base: "from-orange-100 via-amber-50 to-rose-100", dark: "dark:from-[#1c0f06] dark:via-[#1a1008] dark:to-[#1c0a0e]", a: "bg-orange-300/50", b: "bg-amber-300/45", c: "bg-rose-200/50" },
+  math: { base: "from-violet-100 via-purple-50 to-fuchsia-100", dark: "dark:from-[#150b24] dark:via-[#160a22] dark:to-[#1a0a20]", a: "bg-violet-300/50", b: "bg-fuchsia-300/45", c: "bg-purple-200/50" },
 };
 
 /** Fundo com rabiscos de STEM. Colocar como primeiro filho de um container `relative`. */
