@@ -30,11 +30,11 @@ interface DashboardProps {
 /** Meta diária de XP (estilo Duolingo) */
 export const DAILY_XP_GOAL = 100;
 
-const AREA: Record<string, { emoji: string; name: string; chip: string; node: string; shadow: string }> = {
-  science: { emoji: "🔬", name: "Ciências", chip: "from-emerald-400 to-teal-500", node: "from-pink-400 to-fuchsia-500", shadow: "#a21caf" },
-  technology: { emoji: "💻", name: "Tecnologia", chip: "from-sky-400 to-indigo-500", node: "from-pink-400 to-fuchsia-500", shadow: "#a21caf" },
-  engineering: { emoji: "⚙️", name: "Engenharia", chip: "from-amber-400 to-orange-500", node: "from-pink-400 to-fuchsia-500", shadow: "#a21caf" },
-  math: { emoji: "📐", name: "Matemática", chip: "from-violet-400 to-purple-600", node: "from-pink-400 to-fuchsia-500", shadow: "#a21caf" },
+const AREA: Record<string, { emoji: string; name: string; chip: string; node: string; shadow: string; hero: string; glow: string }> = {
+  science: { emoji: "🔬", name: "Ciências", chip: "from-emerald-400 to-teal-500", node: "from-emerald-400 to-teal-500", shadow: "#047857", hero: "from-emerald-500 via-teal-500 to-cyan-500", glow: "shadow-emerald-300/40" },
+  technology: { emoji: "💻", name: "Tecnologia", chip: "from-sky-400 to-indigo-500", node: "from-sky-400 to-indigo-500", shadow: "#3730a3", hero: "from-sky-500 via-blue-500 to-indigo-500", glow: "shadow-sky-300/40" },
+  engineering: { emoji: "⚙️", name: "Engenharia", chip: "from-amber-400 to-orange-500", node: "from-orange-400 to-amber-500", shadow: "#b45309", hero: "from-orange-500 via-amber-500 to-rose-500", glow: "shadow-orange-300/40" },
+  math: { emoji: "📐", name: "Matemática", chip: "from-violet-400 to-purple-600", node: "from-violet-400 to-purple-500", shadow: "#6d28d9", hero: "from-violet-500 via-purple-500 to-fuchsia-500", glow: "shadow-violet-300/40" },
 };
 
 const levelXpThresholds = [0, 100, 250, 500, 800, 1200, 1700, 2500, 3500, 5000];
@@ -164,7 +164,7 @@ export const Dashboard = ({
       {/* ===== Coluna principal ===== */}
       <div className="min-w-0 space-y-6">
         {/* Boas-vindas com a Lumi */}
-        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-500 p-5 text-white shadow-xl shadow-pink-300/40 sm:p-7 dark:shadow-none animate-slide-up">
+        <section className={cn("relative overflow-hidden rounded-[2rem] bg-gradient-to-br p-5 text-white shadow-xl sm:p-7 dark:shadow-none animate-slide-up", area.hero, area.glow)}>
           <div aria-hidden className="stem-doodles absolute inset-0 opacity-20 mix-blend-overlay" />
           <div aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
           <div className="relative flex flex-col items-center gap-5 sm:flex-row sm:items-end">
