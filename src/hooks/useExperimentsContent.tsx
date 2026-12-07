@@ -15,6 +15,7 @@ export interface Experiment {
   image: string;
   stepImages: string[];
   coverImage?: string;
+  videoUrl?: string;
 }
 
 // Map area keys to database stem_area values
@@ -66,6 +67,7 @@ export const useExperimentsContent = (selectedArea: string) => {
         image: item.image || "🧪",
         stepImages: item.step_images || [],
         coverImage: item.cover_image || undefined,
+        videoUrl: item.video_url || undefined,
       }));
     },
   });

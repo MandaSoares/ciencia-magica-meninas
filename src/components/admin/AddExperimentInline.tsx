@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ImageUpload } from "./ImageUpload";
 import { EmojiPicker } from "./EmojiPicker";
+import { toSafeYoutubeEmbed } from "@/lib/utils";
 
 interface AddExperimentInlineProps {
   selectedArea: string;
@@ -44,6 +45,7 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
   const [difficulty, setDifficulty] = useState("Fácil");
   const [time, setTime] = useState("15 min");
   const [emoji, setEmoji] = useState("🧪");
+  const [videoUrl, setVideoUrl] = useState("");
   const [coverImage, setCoverImage] = useState("");
   const [materials, setMaterials] = useState<string[]>([]);
   const [materialInput, setMaterialInput] = useState("");
@@ -163,6 +165,10 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
       return;
     }
 
+    if (videoUrl.trim() && !toSafeYoutubeEmbed(videoUrl)) {
+      toast({ title: "Link de vídeo inválido", description: "Use um link do YouTube (youtube.com ou youtu.be).", variant: "destructive" });
+      return;
+    }
     if (steps.length === 0) {
       toast({ title: "Adicione pelo menos um passo", variant: "destructive" });
       return;
@@ -185,6 +191,7 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
         image: emoji,
         step_images: steps.map(s => s.emoji),
         cover_image: coverImage || null,
+        video_url: videoUrl.trim() || null,
       });
       
       if (error) throw error;
@@ -272,7 +279,18 @@ export const AddExperimentInline = ({ selectedArea, onContentChange, canEditCont
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="col-span-2">
+                <Label>Vídeo do YouTube (opcional)</Label>
+                <Input
+                  value={videoUrl}
+                  onChange={(e) => setVideoUrl(e.target.value)}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                />
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  Aparece antes do passo a passo, para explicar como o experimento é feito. Só links do YouTube.
+                </p>
+              </div>
+<div>
               <EmojiPicker
                 value={emoji}
                 onChange={setEmoji}
